@@ -101,36 +101,72 @@ require BASE_PATH . '/app/views/partials/config-flash.php';
         <div class="task-calc" id="consultoria">
             <h3 class="task-calc__title">Quanto tempo essa tarefa consome?</h3>
             <p class="task-calc__lead">
-                Informe com que frequência ela é feita e quanto dura cada execução.
-                A estimativa usa 52 ÷ 12 semanas por mês.
+                Descubra quantas horas por mês sua equipe perde com uma tarefa repetitiva.
             </p>
             <form class="task-calc__form" id="taskCalcForm" action="#consultoria" method="get">
-                <label class="task-calc__label" for="taskCalcTimes">Vezes por semana</label>
-                <input
-                    class="contact__form-input"
-                    type="number"
-                    id="taskCalcTimes"
-                    name="vezes"
-                    step="any"
-                    inputmode="decimal"
-                    placeholder="Ex.: 12"
-                >
-                <label class="task-calc__label" for="taskCalcMinutes">Minutos por execução</label>
-                <input
-                    class="contact__form-input"
-                    type="number"
-                    id="taskCalcMinutes"
-                    name="minutos"
-                    step="any"
-                    inputmode="decimal"
-                    placeholder="Ex.: 15"
-                >
+                <div class="task-calc__fields">
+                    <div class="task-calc__field">
+                        <label class="task-calc__label" for="taskCalcTimes">Vezes por semana</label>
+                        <input
+                            class="contact__form-input task-calc__input"
+                            type="number"
+                            id="taskCalcTimes"
+                            name="vezes"
+                            min="0"
+                            step="any"
+                            inputmode="decimal"
+                            placeholder="Ex.: 12"
+                        >
+                    </div>
+                    <div class="task-calc__field">
+                        <label class="task-calc__label" for="taskCalcMinutes">Minutos por execução</label>
+                        <input
+                            class="contact__form-input task-calc__input"
+                            type="number"
+                            id="taskCalcMinutes"
+                            name="minutos"
+                            min="0"
+                            step="any"
+                            inputmode="decimal"
+                            placeholder="Ex.: 15"
+                        >
+                    </div>
+                    <div class="task-calc__field">
+                        <label class="task-calc__label" for="taskCalcRate">Custo por hora (R$)</label>
+                        <input
+                            class="contact__form-input task-calc__input"
+                            type="number"
+                            id="taskCalcRate"
+                            name="custo"
+                            min="0"
+                            step="any"
+                            inputmode="decimal"
+                            placeholder="Opcional"
+                        >
+                    </div>
+                </div>
                 <button type="submit" class="btn btn--primary" id="taskCalcSubmit">Calcular</button>
             </form>
             <p class="task-calc__error" id="taskCalcError" role="alert" hidden></p>
             <p class="task-calc__result" id="taskCalcResult" role="status" hidden></p>
             <div class="cta-row">
-                <a class="btn btn--primary" id="taskCalcCta" href="#contato">Quero automatizar essa tarefa</a>
+                <?php
+                $taskCalcWhatsApp = !empty($whatsAppNumber);
+                $taskCalcCtaHref = $taskCalcWhatsApp
+                    ? 'https://wa.me/' . $whatsAppNumber . '?text=' . rawurlencode('Olá, quero automatizar uma tarefa repetitiva do meu negócio.')
+                    : '#contato';
+                ?>
+                <a
+                    class="btn btn--primary"
+                    id="taskCalcCta"
+                    href="<?= htmlspecialchars($taskCalcCtaHref, ENT_QUOTES, 'UTF-8') ?>"
+                    <?php if ($taskCalcWhatsApp): ?>
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    <?php endif; ?>
+                    data-whatsapp-number="<?= htmlspecialchars((string) $whatsAppNumber, ENT_QUOTES, 'UTF-8') ?>"
+                    data-generic-message="Olá, quero automatizar uma tarefa repetitiva do meu negócio."
+                >Quero automatizar essa tarefa</a>
             </div>
         </div>
     </div>

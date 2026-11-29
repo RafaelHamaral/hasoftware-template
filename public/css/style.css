@@ -533,15 +533,21 @@ ul {
 .about::before {
     content: "";
     position: absolute;
-    right: 12%;
-    top: 8%;
-    width: min(420px, 72%);
-    height: 84%;
-    background: url("../assets/images/brand/logo-ha-icon.png") no-repeat center;
+    right: 0;
+    top: 18%;
+    width: min(240px, 22%);
+    height: 52%;
+    background: url("../assets/images/brand/logo-ha-icon.png") no-repeat center right;
     background-size: contain;
-    opacity: 0.20;
+    opacity: 0.06;
     pointer-events: none;
     z-index: 0;
+}
+
+@media (max-width: 767px) {
+    .about::before {
+        display: none;
+    }
 }
 
 .about__container {
@@ -550,6 +556,14 @@ ul {
     display: grid;
     gap: 2.5rem;
     align-items: center;
+}
+
+@media (min-width: 768px) {
+    .about__text {
+        max-width: 68%;
+        position: relative;
+        z-index: 1;
+    }
 }
 
 @media (min-width: 768px) {
@@ -755,15 +769,44 @@ ul {
 }
 
 .task-calc__form {
-    max-width: 28rem;
+    max-width: none;
     text-align: left;
+}
+
+.task-calc__fields {
+    display: grid;
+    gap: 0.75rem;
+}
+
+@media (min-width: 768px) {
+    .task-calc__fields {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.75rem 1rem;
+        align-items: end;
+    }
+}
+
+.task-calc__field {
+    min-width: 0;
 }
 
 .task-calc__label {
     display: block;
-    font-size: 0.9rem;
+    font-size: 0.82rem;
     font-weight: 500;
-    margin-bottom: 0.5rem;
+    margin-bottom: 0.35rem;
+}
+
+.task-calc__input {
+    width: 100%;
+    min-height: 2.4rem;
+    padding: 0.4rem 0.65rem;
+    font-size: 0.95rem;
+    margin-bottom: 0;
+}
+
+.task-calc__form .btn {
+    margin-top: 0.9rem;
 }
 
 .task-calc__error {

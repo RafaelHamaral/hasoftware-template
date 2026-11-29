@@ -154,7 +154,7 @@
 
     var WEEKS_PER_MONTH = 52 / 12;
 
-    function parseNonNegativeNumber(raw) {
+    function parseRequiredPositiveNumber(raw) {
         var text = String(raw == null ? '' : raw).trim();
         if (text === '') {
             return { error: 'empty' };
@@ -164,41 +164,67 @@
         if (!isFinite(value)) {
             return { error: 'invalid' };
         }
-        if (value < 0) {
+        if (value <= 0) {
             return { error: 'negative' };
         }
         return { value: value };
+    }
+
+    function parseOptionalPositiveNumber(raw) {
+        var text = String(raw == null ? '' : raw).trim();
+        if (text === '') {
+            return { value: null };
+        }
+        return parseRequiredPositiveNumber(text);
     }
 
     function monthlyHoursFromTask(timesPerWeek, minutesEach) {
         return timesPerWeek * minutesEach * WEEKS_PER_MONTH / 60;
     }
 
-    function formatMonthlyHours(hours) {
+    function formatHoursAmount(hours) {
         var rounded = Math.round(hours * 10) / 10;
         if (Math.abs(rounded - Math.round(rounded)) < 0.05) {
-            return String(Math.round(rounded)).replace('.', ',') + ' horas';
+            return String(Math.round(rounded)).replace('.', ',');
         }
-        return String(rounded).replace('.', ',') + ' horas';
+        return String(rounded).replace('.', ',');
     }
 
-    function buildTaskCalcSummary(times, minutes, hoursLabel) {
-        return 'Olá, vi a calculadora de consultoria. A tarefa é feita '
-            + String(times).replace('.', ',')
-            + ' vez(es) por semana, com '
-            + String(minutes).replace('.', ',')
-            + ' minuto(s) por execução. Estimativa do tempo gasto atualmente: '
-            + hoursLabel
-            + ' por mês (52 ÷ 12 semanas). Gostaria de automatizar essa tarefa.';
+    function formatBRL(amount) {
+        try {
+            return new Intl.NumberFormat('pt-BR', {
+                style: 'currency',
+                currency: 'BRL'
+            }).format(amount);
+        } catch (err) {
+            return 'R$ ' + formatHoursAmount(amount);
+        }
+    }
+
+    function buildTaskCalcSummary(monthlyHours, yearlyHours, hourlyRate) {
+        var message = 'Calculei que gasto '
+            + formatHoursAmount(monthlyHours)
+            + ' horas por mês em uma tarefa repetitiva e quero automatizá-la.';
+        if (hourlyRate != null) {
+            message += ' Custo estimado: '
+                + formatBRL(monthlyHours * hourlyRate)
+                + ' por mês ('
+                + formatBRL(yearlyHours * hourlyRate)
+                + ' por ano).';
+        }
+        return message;
     }
 
     var taskCalcForm = document.getElementById('taskCalcForm');
     var taskCalcTimes = document.getElementById('taskCalcTimes');
     var taskCalcMinutes = document.getElementById('taskCalcMinutes');
+    var taskCalcRate = document.getElementById('taskCalcRate');
     var taskCalcError = document.getElementById('taskCalcError');
     var taskCalcResult = document.getElementById('taskCalcResult');
     var taskCalcCta = document.getElementById('taskCalcCta');
     var lastTaskSummary = '';
+    var GENERIC_AUTOMATION_MESSAGE = (taskCalcCta && taskCalcCta.getAttribute('data-generic-message'))
+        || 'Olá, quero automatizar uma tarefa repetitiva do meu negócio.';
 
     function showTaskCalcError(message) {
         lastTaskSummary = '';
@@ -216,32 +242,92 @@
         if (!taskCalcTimes || !taskCalcMinutes) {
             return false;
         }
-        var timesParsed = parseNonNegativeNumber(taskCalcTimes.value);
-        var minutesParsed = parseNonNegativeNumber(taskCalcMinutes.value);
+        var timesParsed = parseRequiredPositiveNumber(taskCalcTimes.value);
+        var minutesParsed = parseRequiredPositiveNumber(taskCalcMinutes.value);
+        var rateParsed = parseOptionalPositiveNumber(taskCalcRate ? taskCalcRate.value : '');
         if (timesParsed.error === 'empty' || minutesParsed.error === 'empty') {
-            showTaskCalcError('Preencha as vezes por semana e os minutos por execução.');
+            showTaskCalcError('Preencha as vezes por semana e os minutos por execução com números maiores que zero.');
             return false;
         }
         if (timesParsed.error === 'negative' || minutesParsed.error === 'negative') {
-            showTaskCalcError('Use apenas números zero ou positivos.');
+            showTaskCalcError('Use apenas números positivos, sem zero ou valores negativos.');
             return false;
         }
         if (timesParsed.error || minutesParsed.error) {
-            showTaskCalcError('Informe números válidos.');
+            showTaskCalcError('Informe números válidos nas vezes por semana e nos minutos por execução.');
             return false;
         }
-        var hours = monthlyHoursFromTask(timesParsed.value, minutesParsed.value);
-        var hoursLabel = formatMonthlyHours(hours);
-        lastTaskSummary = buildTaskCalcSummary(timesParsed.value, minutesParsed.value, hoursLabel);
+        if (rateParsed.error === 'negative') {
+            showTaskCalcError('O custo por hora, se informado, deve ser um número positivo.');
+            return false;
+        }
+        if (rateParsed.error) {
+            showTaskCalcError('Informe um custo por hora válido ou deixe o campo em branco.');
+            return false;
+        }
+        var monthlyHours = monthlyHoursFromTask(timesParsed.value, minutesParsed.value);
+        var yearlyHours = monthlyHours * 12;
+        var hourlyRate = rateParsed.value;
+        lastTaskSummary = buildTaskCalcSummary(monthlyHours, yearlyHours, hourlyRate);
+        var resultText = 'Estimativa: '
+            + formatHoursAmount(monthlyHours)
+            + ' horas por mês e '
+            + formatHoursAmount(yearlyHours)
+            + ' horas por ano.';
+        if (hourlyRate != null) {
+            resultText += ' Custo estimado: '
+                + formatBRL(monthlyHours * hourlyRate)
+                + ' por mês e '
+                + formatBRL(yearlyHours * hourlyRate)
+                + ' por ano.';
+        }
         if (taskCalcError) {
             taskCalcError.hidden = true;
             taskCalcError.textContent = '';
         }
         if (taskCalcResult) {
             taskCalcResult.hidden = false;
-            taskCalcResult.textContent = 'Estimativa do tempo gasto atualmente: ' + hoursLabel + ' por mês.';
+            taskCalcResult.textContent = resultText;
         }
         return true;
+    }
+
+    function taskCalcFieldsAreEmpty() {
+        var timesEmpty = !taskCalcTimes || String(taskCalcTimes.value).trim() === '';
+        var minutesEmpty = !taskCalcMinutes || String(taskCalcMinutes.value).trim() === '';
+        var rateEmpty = !taskCalcRate || String(taskCalcRate.value).trim() === '';
+        return timesEmpty && minutesEmpty && rateEmpty;
+    }
+
+    function applyTaskCalcMessage(message) {
+        var whatsappNumber = taskCalcCta ? String(taskCalcCta.getAttribute('data-whatsapp-number') || '') : '';
+        if (whatsappNumber !== '') {
+            taskCalcCta.setAttribute(
+                'href',
+                'https://wa.me/' + whatsappNumber + '?text=' + encodeURIComponent(message)
+            );
+            return 'whatsapp';
+        }
+        if (contactMessage) {
+            contactMessage.value = message;
+        }
+        try {
+            sessionStorage.setItem(draftKey, message);
+        } catch (err) {
+            // segue para o formulário
+        }
+        return 'contato';
+    }
+
+    function scrollToContactForm() {
+        var contact = document.getElementById('contato');
+        if (!contact) {
+            return;
+        }
+        var headerHeight = header ? (header.offsetHeight || 0) : 0;
+        var top = contact.getBoundingClientRect().top + window.scrollY - headerHeight;
+        window.scrollTo({ top: top, behavior: 'smooth' });
+        window.location.hash = 'contato';
     }
 
     if (taskCalcForm) {
@@ -253,41 +339,18 @@
 
     if (taskCalcCta) {
         taskCalcCta.addEventListener('click', function (e) {
-            if (!runTaskCalc()) {
+            var message = GENERIC_AUTOMATION_MESSAGE;
+            if (!taskCalcFieldsAreEmpty()) {
+                if (!runTaskCalc()) {
+                    e.preventDefault();
+                    return;
+                }
+                message = lastTaskSummary || GENERIC_AUTOMATION_MESSAGE;
+            }
+            var dest = applyTaskCalcMessage(message);
+            if (dest === 'contato') {
                 e.preventDefault();
-                return;
-            }
-            var summary = lastTaskSummary;
-            var hasTyped = false;
-            if (contactMessage && contactMessage.value.trim() !== '') {
-                hasTyped = true;
-            } else {
-                try {
-                    var stored = sessionStorage.getItem(draftKey);
-                    hasTyped = stored !== null && stored.trim() !== '';
-                } catch (err) {
-                    hasTyped = false;
-                }
-            }
-            if (!hasTyped) {
-                if (contactMessage) {
-                    contactMessage.value = summary;
-                }
-                try {
-                    sessionStorage.setItem(draftKey, summary);
-                } catch (err) {
-                    // segue para o formulário
-                }
-            }
-            if (contactMessage && header) {
-                e.preventDefault();
-                var contact = document.getElementById('contato');
-                if (contact) {
-                    var headerHeight = header.offsetHeight || 0;
-                    var top = contact.getBoundingClientRect().top + window.scrollY - headerHeight;
-                    window.scrollTo({ top: top, behavior: 'smooth' });
-                    window.location.hash = 'contato';
-                }
+                scrollToContactForm();
             }
         });
     }
