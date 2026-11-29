@@ -52,7 +52,7 @@ require BASE_PATH . '/app/views/partials/config-flash.php';
             <p class="about__lead"><?= htmlspecialchars($data['sobre']['subtitulo'] ?? '', ENT_QUOTES, 'UTF-8') ?></p>
             <div class="about__body"><?= html_sanitize_fragment((string) ($data['sobre']['descricao'] ?? '')) ?></div>
             <ul class="about__highlights">
-                <li><strong><?= htmlspecialchars($experienceLabel ?? '', ENT_QUOTES, 'UTF-8') ?></strong> de experiência</li>
+                <!-- <li><strong><?= htmlspecialchars($experienceLabel ?? '', ENT_QUOTES, 'UTF-8') ?></strong> de experiência</li> -->
                 <!-- <li><strong>Clientes satisfeitos</strong> em todo o Brasil</li> -->
                 <li><strong>Atendimento humanizado</strong> e dedicado</li>
             </ul>

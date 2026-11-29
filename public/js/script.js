@@ -319,4 +319,86 @@
         }, 4000);
     }
 
+    var COOKIE_NOTICE_KEY = 'hasoftware_cookie_notice';
+    var cookieBanner = document.getElementById('cookie-banner');
+    var cookieAck = document.getElementById('cookieBannerAck');
+    var cookiePrefs = document.getElementById('cookiePreferencesLink');
+
+    function cookieNoticeRead() {
+        try {
+            var raw = localStorage.getItem(COOKIE_NOTICE_KEY);
+            if (!raw) {
+                return null;
+            }
+            var data = JSON.parse(raw);
+            return data && data.ack === true ? data : null;
+        } catch (err) {
+            return null;
+        }
+    }
+
+    function cookieNoticeWrite() {
+        try {
+            localStorage.setItem(COOKIE_NOTICE_KEY, JSON.stringify({
+                ack: true,
+                at: Date.now()
+            }));
+        } catch (err) {
+            // navegador sem armazenamento
+        }
+        document.cookie = 'cookie_notice=1; Path=/; Max-Age=31536000; SameSite=Lax';
+    }
+
+    function cookieBannerShow(focusBtn) {
+        if (!cookieBanner) {
+            return;
+        }
+        cookieBanner.hidden = false;
+        if (focusBtn && cookieAck) {
+            cookieAck.focus();
+        }
+    }
+
+    function cookieBannerHide() {
+        if (!cookieBanner) {
+            return;
+        }
+        cookieBanner.hidden = true;
+    }
+
+    if (cookieBanner) {
+        if (!cookieNoticeRead()) {
+            cookieBannerShow(false);
+        }
+
+        if (cookieAck) {
+            cookieAck.addEventListener('click', function () {
+                cookieNoticeWrite();
+                cookieBannerHide();
+                if (cookiePrefs) {
+                    cookiePrefs.focus();
+                }
+            });
+        }
+
+        if (cookiePrefs) {
+            cookiePrefs.addEventListener('click', function (event) {
+                event.preventDefault();
+                cookieBannerShow(true);
+            });
+        }
+
+        cookieBanner.addEventListener('keydown', function (event) {
+            if (event.key !== 'Escape') {
+                return;
+            }
+            if (cookieNoticeRead()) {
+                cookieBannerHide();
+                if (cookiePrefs) {
+                    cookiePrefs.focus();
+                }
+            }
+        });
+    }
+
 })();
