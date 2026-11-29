@@ -27,9 +27,11 @@
     >
 
     <label>Descrição</label>
+    <p class="config-hint">Aceita HTML seguro: listas (<code>&lt;ul&gt;</code>, <code>&lt;ol&gt;</code>, <code>&lt;li&gt;</code>), parágrafos, <code>&lt;strong&gt;</code>, <code>&lt;em&gt;</code>, links, <code>&lt;h3&gt;</code> e <code>&lt;blockquote&gt;</code>. Scripts e atributos perigosos são removidos ao salvar.</p>
     <textarea
-        class="config-input"
+        class="config-input config-input--html"
         name="descricao"
+        rows="12"
         required
     ><?= htmlspecialchars($data['sobre']['descricao'] ?? '', ENT_QUOTES, 'UTF-8') ?></textarea>
 

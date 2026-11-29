@@ -4,6 +4,7 @@
  * Conteúdo da página inicial (hero, sobre, serviços, contato, agendar).
  * Espera: $experienceLabel, $whatsAppUrl (e opcionalmente $title já definido para o header).
  */
+require_once BASE_PATH . '/app/helpers/safe_html.php';
 require BASE_PATH . '/app/views/partials/header.php';
 require BASE_PATH . '/app/views/partials/config-flash.php';
 ?>
@@ -49,7 +50,7 @@ require BASE_PATH . '/app/views/partials/config-flash.php';
         <div class="about__text">
             <h2 class="section__title"><?= htmlspecialchars($data['sobre']['titulo'] ?? '', ENT_QUOTES, 'UTF-8') ?></h2>
             <p class="about__lead"><?= htmlspecialchars($data['sobre']['subtitulo'] ?? '', ENT_QUOTES, 'UTF-8') ?></p>
-            <p class="about__body"><?= htmlspecialchars($data['sobre']['descricao'] ?? '', ENT_QUOTES, 'UTF-8') ?></p>
+            <div class="about__body"><?= html_sanitize_fragment((string) ($data['sobre']['descricao'] ?? '')) ?></div>
             <ul class="about__highlights">
                 <li><strong><?= htmlspecialchars($experienceLabel ?? '', ENT_QUOTES, 'UTF-8') ?></strong> de experiência</li>
                 <!-- <li><strong>Clientes satisfeitos</strong> em todo o Brasil</li> -->

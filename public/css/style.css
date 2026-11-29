@@ -573,6 +573,56 @@ ul {
     color: var(--color-text-muted);
 }
 
+.about__body p {
+    margin: 0 0 0.85rem;
+}
+
+.about__body p:last-child {
+    margin-bottom: 0;
+}
+
+.about__body ul,
+.about__body ol {
+    margin: 0.75rem 0 1rem;
+    padding-left: 1.35rem;
+}
+
+.about__body ul {
+    list-style: disc;
+}
+
+.about__body ol {
+    list-style: decimal;
+}
+
+.about__body li {
+    margin: 0.35rem 0;
+    color: var(--color-text-muted);
+}
+
+.about__body a {
+    color: var(--color-accent);
+    text-decoration: underline;
+}
+
+.about__body a:hover {
+    color: var(--color-accent-hover);
+}
+
+.about__body h3,
+.about__body h4 {
+    font-family: var(--font-heading);
+    color: var(--color-text);
+    margin: 1rem 0 0.5rem;
+}
+
+.about__body blockquote {
+    margin: 0.85rem 0;
+    padding-left: 1rem;
+    border-left: 3px solid var(--color-accent);
+    color: var(--color-text-muted);
+}
+
 .about__highlights {
     display: flex;
     flex-wrap: wrap;
@@ -1172,6 +1222,13 @@ ul {
     padding: 10px;
     border-radius: 6px;
     border: none;
+}
+
+.config-input--html {
+    min-height: 12rem;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.9rem;
+    line-height: 1.45;
 }
 
 .config-button {

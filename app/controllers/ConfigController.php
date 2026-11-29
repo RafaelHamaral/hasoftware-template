@@ -788,13 +788,15 @@ class ConfigController
         $this->requireContatoEditor();
         $this->requirePostCsrf('config/sobre');
 
+        require_once BASE_PATH . '/app/helpers/safe_html.php';
+
         $payload = [
             'titulo'    => trim((string) ($_POST['titulo'] ?? '')),
             'subtitulo' => trim((string) ($_POST['subtitulo'] ?? '')),
-            'descricao' => trim((string) ($_POST['descricao'] ?? '')),
+            'descricao' => html_sanitize_fragment((string) ($_POST['descricao'] ?? '')),
         ];
 
-        if ($payload['titulo'] === '' || $payload['subtitulo'] === '' || $payload['descricao'] === '') {
+        if ($payload['titulo'] === '' || $payload['subtitulo'] === '' || trim(strip_tags($payload['descricao'])) === '') {
             $_SESSION['config_flash_error'] = 'Preencha título, subtítulo e descrição.';
             header('Location: ' . BASE_URL . 'config/sobre');
             exit;
