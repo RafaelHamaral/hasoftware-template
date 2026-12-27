@@ -988,8 +988,50 @@ ul {
 
 .task-calc__result {
     margin: 1rem 0 0;
-    font-size: 1.05rem;
+}
+
+.task-calc__metrics {
+    display: grid;
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+@media (min-width: 768px) {
+    .task-calc__metrics {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+.task-calc__metrics li {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    padding: 0.75rem 0.85rem;
+}
+
+.task-calc__metric-label {
+    display: block;
+    font-size: 0.75rem;
     font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+    margin-bottom: 0.3rem;
+}
+
+.task-calc__metric-value {
+    display: block;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.task-calc__note {
+    margin: 0.75rem 0 0;
+    font-size: 0.82rem;
+    color: var(--color-text-muted);
+    font-weight: 400;
 }
 
 .task-calc .cta-row {

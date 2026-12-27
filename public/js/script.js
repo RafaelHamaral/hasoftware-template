@@ -202,15 +202,23 @@
     }
 
     function buildTaskCalcSummary(monthlyHours, yearlyHours, hourlyRate) {
-        var message = 'Calculei que gasto '
+        var message = 'Olá, calculei uma tarefa repetitiva: '
             + formatHoursAmount(monthlyHours)
-            + ' horas por mês em uma tarefa repetitiva e quero automatizá-la.';
+            + ' horas/mês e '
+            + formatHoursAmount(yearlyHours)
+            + ' horas/ano. Quero automatizá-la.';
         if (hourlyRate != null) {
+            var monthlyMoney = formatBRL(monthlyHours * hourlyRate);
+            var yearlyMoney = formatBRL(yearlyHours * hourlyRate);
             message += ' Custo estimado: '
-                + formatBRL(monthlyHours * hourlyRate)
-                + ' por mês ('
-                + formatBRL(yearlyHours * hourlyRate)
-                + ' por ano).';
+                + monthlyMoney
+                + '/mês e '
+                + yearlyMoney
+                + '/ano. Economia potencial se deixar de fazer manualmente: '
+                + monthlyMoney
+                + '/mês e '
+                + yearlyMoney
+                + '/ano.';
         }
         return message;
     }
@@ -221,6 +229,11 @@
     var taskCalcRate = document.getElementById('taskCalcRate');
     var taskCalcError = document.getElementById('taskCalcError');
     var taskCalcResult = document.getElementById('taskCalcResult');
+    var taskCalcTime = document.getElementById('taskCalcTime');
+    var taskCalcCost = document.getElementById('taskCalcCost');
+    var taskCalcSave = document.getElementById('taskCalcSave');
+    var taskCalcCostRow = document.getElementById('taskCalcCostRow');
+    var taskCalcSaveRow = document.getElementById('taskCalcSaveRow');
     var taskCalcCta = document.getElementById('taskCalcCta');
     var lastTaskSummary = '';
     var GENERIC_AUTOMATION_MESSAGE = (taskCalcCta && taskCalcCta.getAttribute('data-generic-message'))
@@ -234,7 +247,21 @@
         }
         if (taskCalcResult) {
             taskCalcResult.hidden = true;
-            taskCalcResult.textContent = '';
+        }
+        if (taskCalcTime) {
+            taskCalcTime.textContent = '';
+        }
+        if (taskCalcCost) {
+            taskCalcCost.textContent = '';
+        }
+        if (taskCalcSave) {
+            taskCalcSave.textContent = '';
+        }
+        if (taskCalcCostRow) {
+            taskCalcCostRow.hidden = true;
+        }
+        if (taskCalcSaveRow) {
+            taskCalcSaveRow.hidden = true;
         }
     }
 
@@ -269,17 +296,31 @@
         var yearlyHours = monthlyHours * 12;
         var hourlyRate = rateParsed.value;
         lastTaskSummary = buildTaskCalcSummary(monthlyHours, yearlyHours, hourlyRate);
-        var resultText = 'Estimativa: '
-            + formatHoursAmount(monthlyHours)
-            + ' horas por mês e '
-            + formatHoursAmount(yearlyHours)
-            + ' horas por ano.';
+        if (taskCalcTime) {
+            taskCalcTime.textContent = formatHoursAmount(monthlyHours)
+                + ' h/mês · '
+                + formatHoursAmount(yearlyHours)
+                + ' h/ano';
+        }
         if (hourlyRate != null) {
-            resultText += ' Custo estimado: '
-                + formatBRL(monthlyHours * hourlyRate)
-                + ' por mês e '
-                + formatBRL(yearlyHours * hourlyRate)
-                + ' por ano.';
+            var moneyMonth = formatBRL(monthlyHours * hourlyRate);
+            var moneyYear = formatBRL(yearlyHours * hourlyRate);
+            var moneyText = moneyMonth + '/mês · ' + moneyYear + '/ano';
+            if (taskCalcCost) {
+                taskCalcCost.textContent = moneyText;
+            }
+            if (taskCalcSave) {
+                taskCalcSave.textContent = moneyText;
+            }
+            if (taskCalcCostRow) {
+                taskCalcCostRow.hidden = false;
+            }
+            if (taskCalcSaveRow) {
+                taskCalcSaveRow.hidden = false;
+            }
+        } else if (taskCalcCostRow && taskCalcSaveRow) {
+            taskCalcCostRow.hidden = true;
+            taskCalcSaveRow.hidden = true;
         }
         if (taskCalcError) {
             taskCalcError.hidden = true;
@@ -287,7 +328,6 @@
         }
         if (taskCalcResult) {
             taskCalcResult.hidden = false;
-            taskCalcResult.textContent = resultText;
         }
         return true;
     }

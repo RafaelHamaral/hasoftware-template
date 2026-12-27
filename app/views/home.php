@@ -169,7 +169,7 @@ require BASE_PATH . '/app/views/partials/config-flash.php';
         <div class="task-calc" id="consultoria">
             <h3 class="task-calc__title">Quanto tempo essa tarefa consome?</h3>
             <p class="task-calc__lead">
-                Descubra quantas horas por mês sua equipe perde com uma tarefa repetitiva.
+                Estime horas, custo e economia potencial por mês e por ano. Informe o valor da hora só se quiser o impacto em reais. É uma estimativa, não uma proposta.
             </p>
             <form class="task-calc__form" id="taskCalcForm" action="#consultoria" method="get">
                 <div class="task-calc__fields">
@@ -216,7 +216,23 @@ require BASE_PATH . '/app/views/partials/config-flash.php';
                 <button type="submit" class="btn btn--primary" id="taskCalcSubmit">Calcular</button>
             </form>
             <p class="task-calc__error" id="taskCalcError" role="alert" hidden></p>
-            <p class="task-calc__result" id="taskCalcResult" role="status" hidden></p>
+            <div class="task-calc__result" id="taskCalcResult" role="status" hidden>
+                <ul class="task-calc__metrics">
+                    <li>
+                        <span class="task-calc__metric-label">Tempo</span>
+                        <span class="task-calc__metric-value" id="taskCalcTime"></span>
+                    </li>
+                    <li id="taskCalcCostRow" hidden>
+                        <span class="task-calc__metric-label">Custo estimado</span>
+                        <span class="task-calc__metric-value" id="taskCalcCost"></span>
+                    </li>
+                    <li id="taskCalcSaveRow" hidden>
+                        <span class="task-calc__metric-label">Economia potencial</span>
+                        <span class="task-calc__metric-value" id="taskCalcSave"></span>
+                    </li>
+                </ul>
+                <p class="task-calc__note">Base: 52 semanas e 12 meses. Economia potencial = tempo × custo/hora, se a tarefa deixar de ser feita manualmente.</p>
+            </div>
             <div class="cta-row">
                 <?php
                 $taskCalcWhatsApp = !empty($whatsAppNumber);
