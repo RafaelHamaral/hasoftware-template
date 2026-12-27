@@ -4,30 +4,49 @@ $base = defined('BASE_URL') ? BASE_URL : '';
     </main>
 
     <footer class="footer">
-        <div class="container footer__container">
-            <div class="footer__links">
-                <a href="<?= $base ? $base . '#inicio' : 'index.php#inicio' ?>">Início</a>
-                <a href="<?= $base ? $base . '#sobre' : 'index.php#sobre' ?>">Sobre</a>
-                <a href="<?= $base ? $base . '#servicos' : 'index.php#servicos' ?>">Serviços</a>
-                <a href="<?= $base ? $base . '#metodologia' : 'index.php#metodologia' ?>">Metodologia</a>
-                <a href="<?= $base ?>projetos">Projetos</a>
-                <a href="<?= $base ? $base . '#faq' : 'index.php#faq' ?>">FAQ</a>
-                <a href="<?= $base ? $base . '#contato' : 'index.php#contato' ?>">Contato</a>
-                <a href="<?= $base ?>privacidade">Privacidade</a>
-                <a href="#cookie-banner" id="cookiePreferencesLink">Preferências de cookies</a>
+        <div class="container footer__grid">
+            <div class="footer__brand">
+                <img
+                    class="footer__brand-mark"
+                    src="<?= htmlspecialchars($base, ENT_QUOTES, 'UTF-8') ?>assets/images/brand/logo-ha-icon.png"
+                    alt=""
+                    width="118"
+                    height="42"
+                    decoding="async"
+                >
+                <p class="footer__brand-text">Consultoria e desenvolvimento de software sob medida.</p>
             </div>
-            <?php if (!empty($siteSocialLinks) && is_array($siteSocialLinks)): ?>
-            <div class="footer__social">
-                <?php foreach ($siteSocialLinks as $social): ?>
-                    <a
-                        href="<?= htmlspecialchars((string) ($social['url'] ?? ''), ENT_QUOTES, 'UTF-8') ?>"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                    ><?= htmlspecialchars((string) ($social['label'] ?? ''), ENT_QUOTES, 'UTF-8') ?></a>
-                <?php endforeach; ?>
+            <nav class="footer__nav" aria-label="Rodapé">
+                <span class="footer__nav-label">Navegação</span>
+                <div class="footer__links">
+                    <a href="<?= $base ? $base . '#inicio' : 'index.php#inicio' ?>">Início</a>
+                    <a href="<?= $base ? $base . '#sobre' : 'index.php#sobre' ?>">Sobre</a>
+                    <a href="<?= $base ? $base . '#servicos' : 'index.php#servicos' ?>">Serviços</a>
+                    <a href="<?= $base ? $base . '#metodologia' : 'index.php#metodologia' ?>">Metodologia</a>
+                    <a href="<?= $base ?>projetos">Projetos</a>
+                    <a href="<?= $base ? $base . '#faq' : 'index.php#faq' ?>">FAQ</a>
+                    <a href="<?= $base ? $base . '#contato' : 'index.php#contato' ?>">Contato</a>
+                </div>
+            </nav>
+            <div class="footer__meta">
+                <span class="footer__meta-label">Legal</span>
+                <div class="footer__links">
+                    <a href="<?= $base ?>privacidade">Privacidade</a>
+                    <a href="#cookie-banner" id="cookiePreferencesLink">Preferências de cookies</a>
+                </div>
+                <?php if (!empty($siteSocialLinks) && is_array($siteSocialLinks)): ?>
+                <div class="footer__social">
+                    <?php foreach ($siteSocialLinks as $social): ?>
+                        <a
+                            href="<?= htmlspecialchars((string) ($social['url'] ?? ''), ENT_QUOTES, 'UTF-8') ?>"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        ><?= htmlspecialchars((string) ($social['label'] ?? ''), ENT_QUOTES, 'UTF-8') ?></a>
+                    <?php endforeach; ?>
+                </div>
+                <?php endif; ?>
+                <p class="footer__copy">&copy; <span id="currentYear"></span> H.A Consultoria. Todos os direitos reservados.</p>
             </div>
-            <?php endif; ?>
-            <p class="footer__copy">&copy; <span id="currentYear"></span> Rafael H. Amaral. Todos os direitos reservados.</p>
         </div>
     </footer>
 

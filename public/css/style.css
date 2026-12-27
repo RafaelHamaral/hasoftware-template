@@ -11,7 +11,7 @@
     --color-surface: #1e1e22;
     --color-border: #2a2a2e;
     --color-text: #e8e8ec;
-    --color-text-muted: #9a9aa5;
+    --color-text-muted: #b4b4be;
     --color-accent: #6366f1;
     --color-accent-hover: #818cf8;
     --color-accent-soft: rgba(99, 102, 241, 0.15);
@@ -22,6 +22,8 @@
     --radius-lg: 20px;
     --shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
     --transition: 0.3s ease;
+    --header-height: 70px;
+    --page-pad-top: calc(var(--header-height) + 1.75rem);
 }
 
 /* ---------- Reset e base ---------- */
@@ -36,6 +38,12 @@
 html {
     scroll-behavior: smooth;
     overflow-x: clip;
+    scroll-padding-top: var(--page-pad-top);
+}
+
+:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
 }
 
 body {
@@ -100,7 +108,7 @@ ul {
     align-items: center;
     justify-content: space-between;
     gap: 0.75rem;
-    min-height: 70px;
+    min-height: var(--header-height);
 }
 
 .header__logo {
@@ -138,7 +146,7 @@ ul {
     color: var(--color-text-muted);
 }
 
-@media (max-width: 1023px) {
+@media (max-width: 1199px) {
     .header__logo-mark {
         height: 36px;
     }
@@ -226,7 +234,7 @@ ul {
 }
 
 /* Menu desktop */
-@media (min-width: 1024px) {
+@media (min-width: 1200px) {
     .header__toggle {
         display: none;
     }
@@ -259,10 +267,10 @@ ul {
 }
 
 /* Menu mobile/tablet (oculto por padrão) */
-@media (max-width: 1023px) {
+@media (max-width: 1199px) {
     .nav {
         position: fixed;
-        top: 70px;
+        top: var(--header-height);
         left: 0;
         right: 0;
         background: var(--color-bg-elevated);
@@ -290,7 +298,7 @@ ul {
     align-items: flex-end;
     justify-content: flex-start;
     text-align: left;
-    padding: 5.75rem 0 2.25rem;
+    padding: var(--page-pad-top) 0 2.25rem;
 }
 
 .hero__bg {
@@ -498,6 +506,7 @@ ul {
     font-family: var(--font-body);
     font-weight: 600;
     font-size: 1rem;
+    min-height: 44px;
     border: none;
     border-radius: var(--radius-sm);
     cursor: pointer;
@@ -1069,7 +1078,7 @@ ul {
 }
 
 .client-proposal {
-    padding-top: 6.5rem;
+    padding-top: var(--page-pad-top);
 }
 
 .client-proposal__kicker,
@@ -1267,28 +1276,57 @@ ul {
 .footer {
     background: var(--color-bg-elevated);
     border-top: 1px solid var(--color-border);
-    padding: 2.5rem 0;
-    text-align: center;
+    padding: 2.75rem 0 2rem;
 }
 
-.footer__container {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
+.footer__grid {
+    display: grid;
+    gap: 2rem;
+}
+
+@media (min-width: 768px) {
+    .footer__grid {
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.4fr) minmax(0, 0.9fr);
+        gap: 2.5rem;
+        align-items: start;
+    }
+}
+
+.footer__brand-mark {
+    height: 36px;
+    width: auto;
+    margin-bottom: 0.75rem;
+}
+
+.footer__brand-text {
+    margin: 0;
+    font-size: 0.92rem;
+    color: var(--color-text-muted);
+    max-width: 18rem;
+}
+
+.footer__nav-label,
+.footer__meta-label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+    margin-bottom: 0.75rem;
 }
 
 .footer__links,
 .footer__social {
     display: flex;
-    justify-content: center;
-    gap: 1.5rem;
     flex-wrap: wrap;
+    gap: 0.5rem 1.15rem;
 }
 
 .footer__links a,
 .footer__social a {
     color: var(--color-text-muted);
-    font-size: 0.95rem;
+    font-size: 0.92rem;
 }
 
 .footer__links a:hover,
@@ -1297,7 +1335,8 @@ ul {
 }
 
 .footer__copy {
-    font-size: 0.875rem;
+    margin: 1rem 0 0;
+    font-size: 0.82rem;
     color: var(--color-text-muted);
 }
 
@@ -1311,7 +1350,7 @@ ul {
     min-height: 100vh;
     display: flex;
     align-items: center;
-    padding-top: 6rem; /* compensa o header fixo */
+    padding-top: var(--page-pad-top);
 }
 
 .auth-section__container {
@@ -1984,7 +2023,7 @@ ul {
 }
 
 .legal {
-    padding-top: 6.5rem;
+    padding-top: var(--page-pad-top);
 }
 
 .legal__container {
@@ -2019,7 +2058,7 @@ ul {
 
 /* ========== CATÁLOGO PÚBLICO DE PROJETOS ========== */
 .catalog {
-    padding-top: 6.5rem;
+    padding-top: var(--page-pad-top);
 }
 
 .catalog__lead {
@@ -2274,7 +2313,7 @@ ul {
     margin-top: 0.5rem;
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 1200px) {
     .nav__link {
         padding: 0.5rem 0.6rem;
         font-size: 0.88rem;
