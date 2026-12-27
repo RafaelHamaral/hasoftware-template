@@ -68,39 +68,82 @@ require BASE_PATH . '/app/views/partials/config-flash.php';
 <section class="services section section--alt" id="servicos">
     <div class="container">
         <h2 class="section__title section__title--center">Nossos serviços</h2>
-        <p class="section__subtitle">Conheça as soluções que oferecemos para o seu negócio.</p>
+        <p class="section__subtitle">Desenvolvimento e consultoria sob medida — do site ao sistema que a operação precisa.</p>
         <div class="services__grid">
             <article class="service-card">
                 <div class="service-card__icon" aria-hidden="true">
                     <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M12 2L2 7l10 5 10-5-10-5z" />
-                        <path d="M2 17l10 5 10-5" />
+                        <rect x="3" y="4" width="18" height="14" rx="2" />
+                        <path d="M8 21h8" />
+                        <path d="M12 18v3" />
                     </svg>
                 </div>
-                <h3 class="service-card__title"><a href="#consultoria">Consultoria</a></h3>
-                <p class="service-card__desc">Análise estratégica e planejamento para o crescimento do seu negócio.</p>
+                <h3 class="service-card__title">Sites</h3>
+                <p class="service-card__desc">Presença institucional clara, com conteúdo gerenciável e formulário de contato integrado ao atendimento.</p>
             </article>
             <article class="service-card">
                 <div class="service-card__icon" aria-hidden="true">
                     <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                        <rect x="3" y="3" width="18" height="18" rx="2" />
-                        <path d="M3 9h18" />
-                        <path d="M9 21V9" />
+                        <path d="M6 7h15l-1.5 9h-12z" />
+                        <path d="M6 7 5 3H2" />
+                        <circle cx="9" cy="20" r="1.25" />
+                        <circle cx="18" cy="20" r="1.25" />
                     </svg>
                 </div>
-                <h3 class="service-card__title">Projetos</h3>
-                <p class="service-card__desc">Desenvolvimento e gestão de projetos sob medida para sua necessidade.</p>
+                <h3 class="service-card__title">E-commerce</h3>
+                <p class="service-card__desc">Loja alinhada ao seu processo de venda, catálogo e checkout — sem forçar um pacote genérico.</p>
+            </article>
+            <article class="service-card">
+                <div class="service-card__icon" aria-hidden="true">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="3" width="7" height="7" rx="1" />
+                        <rect x="14" y="3" width="7" height="7" rx="1" />
+                        <rect x="3" y="14" width="7" height="7" rx="1" />
+                        <path d="M17 14v7" />
+                        <path d="M14 17h7" />
+                    </svg>
+                </div>
+                <h3 class="service-card__title">Sistemas personalizados</h3>
+                <p class="service-card__desc">Aplicações internas e fluxos próprios da empresa, no lugar de planilhas e ferramentas desconectadas.</p>
+            </article>
+            <article class="service-card">
+                <div class="service-card__icon" aria-hidden="true">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 12a8 8 0 0 1 14.5-4.5" />
+                        <path d="M20 4v4h-4" />
+                        <path d="M20 12a8 8 0 0 1-14.5 4.5" />
+                        <path d="M4 20v-4h4" />
+                    </svg>
+                </div>
+                <h3 class="service-card__title"><a href="#consultoria">Automação</a></h3>
+                <p class="service-card__desc">Reduza retrabalho em tarefas repetitivas. Use a calculadora abaixo para estimar o tempo que isso consome hoje.</p>
+            </article>
+            <article class="service-card">
+                <div class="service-card__icon" aria-hidden="true">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 19V9" />
+                        <path d="M10 19V5" />
+                        <path d="M16 19v-7" />
+                        <path d="M22 19V8" />
+                    </svg>
+                </div>
+                <h3 class="service-card__title">Dashboards</h3>
+                <p class="service-card__desc">Painéis para acompanhar indicadores da operação — vendas, atendimento ou o fluxo que você já controla.</p>
             </article>
             <article class="service-card">
                 <div class="service-card__icon" aria-hidden="true">
                     <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                         <circle cx="12" cy="12" r="10" />
-                        <path d="M12 6v6l4 2" />
+                        <path d="M12 8v4" />
+                        <path d="M12 16h.01" />
                     </svg>
                 </div>
                 <h3 class="service-card__title">Suporte</h3>
-                <p class="service-card__desc">Acompanhamento contínuo e suporte para garantir o sucesso.</p>
+                <p class="service-card__desc">Ajustes, evolução e acompanhamento depois da entrega, com canal direto de atendimento.</p>
             </article>
+        </div>
+        <div class="cta-row">
+            <a href="#contato" class="btn btn--primary">Pedir orçamento</a>
         </div>
 
         <div class="task-calc" id="consultoria">
