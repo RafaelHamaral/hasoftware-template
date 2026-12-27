@@ -46,17 +46,31 @@ class HomeController
         $csrfToken = $_SESSION['csrf_token'];
         $saveError = $_SESSION['contato_form_error'] ?? '';
         $saveSuccess = $_SESSION['contato_form_success'] ?? '';
-        unset($_SESSION['contato_form_error'], $_SESSION['contato_form_success']);
+        $contactDraft = $_SESSION['contato_form_draft'] ?? [];
+        unset($_SESSION['contato_form_error'], $_SESSION['contato_form_success'], $_SESSION['contato_form_draft']);
+        if (!is_array($contactDraft)) {
+            $contactDraft = [];
+        }
 
         require_once BASE_PATH . '/app/helpers/demo_sales.php';
         $painelCtaMessage = demo_sales_cta_message();
         $automacaoCtaMessage = 'Olá, quero automatizar uma tarefa repetitiva do meu negócio.';
         $interesse = (string) ($_GET['interesse'] ?? '');
-        $contactMessage = '';
-        if ($interesse === 'painel') {
+        $contactMessage = (string) ($contactDraft['message'] ?? '');
+        if ($contactMessage === '' && $interesse === 'painel') {
             $contactMessage = $painelCtaMessage;
-        } elseif ($interesse === 'automacao') {
+        } elseif ($contactMessage === '' && $interesse === 'automacao') {
             $contactMessage = $automacaoCtaMessage;
+        }
+
+        $mensagemModel = new MensagemModel();
+        $servicoOpcoes = $mensagemModel->servicoLabels();
+        $orcamentoOpcoes = $mensagemModel->orcamentoLabels();
+        $contactServico = (string) ($contactDraft['servico'] ?? '');
+        if ($contactServico === '' && $interesse === 'automacao') {
+            $contactServico = 'automacao';
+        } elseif ($contactServico === '' && $interesse === 'painel') {
+            $contactServico = 'dashboards';
         }
 
         require BASE_PATH . '/app/views/home.php';
@@ -89,16 +103,58 @@ class HomeController
 
         $nome = trim((string) ($_POST['name'] ?? ''));
         $email = trim((string) ($_POST['email'] ?? $_POST['email_login'] ?? ''));
+        $empresa = trim((string) ($_POST['empresa'] ?? ''));
+        $whatsappRaw = preg_replace('/\D/', '', (string) ($_POST['whatsapp'] ?? '')) ?? '';
+        $servico = trim((string) ($_POST['servico'] ?? ''));
+        $orcamento = trim((string) ($_POST['orcamento'] ?? ''));
         $mensagem = trim((string) ($_POST['message'] ?? ''));
 
-        if ($nome === '' || $email === '' || $mensagem === '') {
-            $_SESSION['contato_form_error'] = 'Preencha nome, e-mail e mensagem.';
+        $_SESSION['contato_form_draft'] = [
+            'name' => $nome,
+            'email' => $email,
+            'empresa' => $empresa,
+            'whatsapp' => (string) ($_POST['whatsapp'] ?? ''),
+            'servico' => $servico,
+            'orcamento' => $orcamento,
+            'message' => $mensagem,
+        ];
+
+        $mensagemModel = new MensagemModel();
+        $servicos = $mensagemModel->servicoLabels();
+        $orcamentos = $mensagemModel->orcamentoLabels();
+
+        if ($nome === '' || $email === '' || $empresa === '' || $whatsappRaw === '' || $servico === '' || $mensagem === '') {
+            $_SESSION['contato_form_error'] = 'Preencha nome, e-mail, empresa, WhatsApp, serviço e mensagem. O orçamento é opcional.';
             header('Location: ' . BASE_URL . '#contato');
             exit;
         }
 
         if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
             $_SESSION['contato_form_error'] = 'Informe um e-mail válido.';
+            header('Location: ' . BASE_URL . '#contato');
+            exit;
+        }
+
+        if (mb_strlen($empresa) > 180) {
+            $_SESSION['contato_form_error'] = 'O nome da empresa é longo demais.';
+            header('Location: ' . BASE_URL . '#contato');
+            exit;
+        }
+
+        if (strlen($whatsappRaw) < 10 || strlen($whatsappRaw) > 13) {
+            $_SESSION['contato_form_error'] = 'Informe um WhatsApp válido, com DDD.';
+            header('Location: ' . BASE_URL . '#contato');
+            exit;
+        }
+
+        if (!isset($servicos[$servico])) {
+            $_SESSION['contato_form_error'] = 'Selecione o serviço desejado.';
+            header('Location: ' . BASE_URL . '#contato');
+            exit;
+        }
+
+        if ($orcamento !== '' && !isset($orcamentos[$orcamento])) {
+            $_SESSION['contato_form_error'] = 'Selecione uma faixa de orçamento válida, ou deixe em branco.';
             header('Location: ' . BASE_URL . '#contato');
             exit;
         }
@@ -110,13 +166,16 @@ class HomeController
         }
 
         $payload = [
-            'nome'     => $nome,
-            'email'    => $email,
+            'nome' => $nome,
+            'email' => $email,
+            'empresa' => $empresa,
+            'whatsapp' => $whatsappRaw,
+            'servico_desejado' => $servico,
+            'orcamento' => $orcamento,
             'mensagem' => $mensagem,
         ];
 
         try {
-            $mensagemModel = new MensagemModel();
             $saved = $mensagemModel->save($payload);
         } catch (Throwable $e) {
             error_log('Erro ao salvar mensagem de contato: ' . $e->getMessage());
@@ -133,9 +192,12 @@ class HomeController
 
         require_once BASE_PATH . '/app/helpers/contact_mail.php';
         $config = new ConfigModel();
-        contact_notification_send($payload, $config->getContato());
+        $mailPayload = $payload;
+        $mailPayload['servico_desejado'] = $mensagemModel->servicoLabel($servico);
+        $mailPayload['orcamento'] = $orcamento !== '' ? $mensagemModel->orcamentoLabel($orcamento) : '';
+        contact_notification_send($mailPayload, $config->getContato());
 
-        unset($_SESSION['contato_form_attempts'], $_SESSION['contato_form_last']);
+        unset($_SESSION['contato_form_attempts'], $_SESSION['contato_form_last'], $_SESSION['contato_form_draft']);
         $_SESSION['contato_form_success'] = 'Mensagem enviada com sucesso.';
         header('Location: ' . BASE_URL . '#contato');
         exit;

@@ -23,6 +23,7 @@ $formatDate = static function (?string $value): string {
 };
 
 $statusLabels = $data['statusLabels'] ?? [];
+$servicoLabels = $data['servicoLabels'] ?? [];
 $filtroStatus = (string) ($data['filtroStatus'] ?? '');
 $filtroRetornos = !empty($data['filtroRetornos']);
 ?>
@@ -63,6 +64,7 @@ $filtroRetornos = !empty($data['filtroRetornos']);
                     <th>Data</th>
                     <th>Nome</th>
                     <th>E-mail</th>
+                    <th>Serviço</th>
                     <th>Status</th>
                     <th>Próximo contato</th>
                     <th></th>
@@ -82,6 +84,11 @@ $filtroRetornos = !empty($data['filtroRetornos']);
                                 <?= htmlspecialchars((string) ($item['email'] ?? ''), ENT_QUOTES, 'UTF-8') ?>
                             </a>
                         </td>
+                        <?php
+                        $servicoKey = (string) ($item['servico_desejado'] ?? '');
+                        $servicoTxt = $servicoKey === '' ? '—' : ($servicoLabels[$servicoKey] ?? $servicoKey);
+                        ?>
+                        <td><?= htmlspecialchars($servicoTxt, ENT_QUOTES, 'UTF-8') ?></td>
                         <td>
                             <span class="status-badge status-badge--<?= htmlspecialchars($status, ENT_QUOTES, 'UTF-8') ?>">
                                 <?= htmlspecialchars($statusLabel, ENT_QUOTES, 'UTF-8') ?>

@@ -5,7 +5,7 @@
  */
 
 /**
- * @param array{nome:string,email:string,mensagem:string} $payload
+ * @param array{nome:string,email:string,mensagem:string,empresa?:string,whatsapp?:string,servico_desejado?:string,orcamento?:string} $payload
  * @param array<string, mixed> $contato
  * @param callable|null $mailFn function(string $to, string $subject, string $body, string $headers): bool
  * @return array{attempted:bool,sent:bool,reason:string}
@@ -45,9 +45,18 @@ function contact_notification_send(array $payload, array $contato, ?callable $ma
         $assunto = mb_encode_mimeheader($assunto, 'UTF-8', 'B', "\r\n");
     }
 
+    $empresa = contact_mail_sanitize_text((string) ($payload['empresa'] ?? ''));
+    $whatsapp = contact_mail_sanitize_text((string) ($payload['whatsapp'] ?? ''));
+    $servico = contact_mail_sanitize_text((string) ($payload['servico_desejado'] ?? ''));
+    $orcamento = contact_mail_sanitize_text((string) ($payload['orcamento'] ?? ''));
+
     $corpo = "Nome: {$nome}\n"
-        . "E-mail: {$replyTo}\n\n"
-        . "Mensagem:\n" . (string) ($payload['mensagem'] ?? '') . "\n";
+        . "E-mail: {$replyTo}\n"
+        . ($empresa !== '' ? "Empresa: {$empresa}\n" : '')
+        . ($whatsapp !== '' ? "WhatsApp: {$whatsapp}\n" : '')
+        . ($servico !== '' ? "Serviço: {$servico}\n" : '')
+        . ($orcamento !== '' ? "Orçamento: {$orcamento}\n" : '')
+        . "\nMensagem:\n" . (string) ($payload['mensagem'] ?? '') . "\n";
 
     $fromHeader = $fromName !== ''
         ? sprintf('"%s" <%s>', str_replace('"', '', $fromName), $from)

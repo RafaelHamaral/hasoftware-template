@@ -63,6 +63,28 @@ if ($nextContact === '0000-00-00') {
                 <?= htmlspecialchars((string) ($item['email'] ?? ''), ENT_QUOTES, 'UTF-8') ?>
             </a>
         </p>
+        <?php
+        $servicoLabels = $data['servicoLabels'] ?? [];
+        $orcamentoLabels = $data['orcamentoLabels'] ?? [];
+        $servicoKey = (string) ($item['servico_desejado'] ?? '');
+        $orcamentoKey = (string) ($item['orcamento'] ?? '');
+        $servicoTxt = $servicoKey === '' ? '—' : ($servicoLabels[$servicoKey] ?? $servicoKey);
+        $orcamentoTxt = $orcamentoKey === '' ? '—' : ($orcamentoLabels[$orcamentoKey] ?? $orcamentoKey);
+        $whatsappVisitante = preg_replace('/\D/', '', (string) ($item['whatsapp'] ?? '')) ?? '';
+        ?>
+        <p><strong>Empresa:</strong> <?= htmlspecialchars((string) (($item['empresa'] ?? '') !== '' ? $item['empresa'] : '—'), ENT_QUOTES, 'UTF-8') ?></p>
+        <p>
+            <strong>WhatsApp:</strong>
+            <?php if ($whatsappVisitante !== ''): ?>
+                <a href="https://wa.me/<?= htmlspecialchars($whatsappVisitante, ENT_QUOTES, 'UTF-8') ?>" target="_blank" rel="noopener noreferrer">
+                    <?= htmlspecialchars((string) $item['whatsapp'], ENT_QUOTES, 'UTF-8') ?>
+                </a>
+            <?php else: ?>
+                —
+            <?php endif; ?>
+        </p>
+        <p><strong>Serviço:</strong> <?= htmlspecialchars($servicoTxt, ENT_QUOTES, 'UTF-8') ?></p>
+        <p><strong>Orçamento:</strong> <?= htmlspecialchars($orcamentoTxt, ENT_QUOTES, 'UTF-8') ?></p>
         <p class="config-message-cell"><?= nl2br(htmlspecialchars((string) ($item['mensagem'] ?? ''), ENT_QUOTES, 'UTF-8')) ?></p>
     </section>
 

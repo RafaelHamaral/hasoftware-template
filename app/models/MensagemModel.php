@@ -60,18 +60,73 @@ class MensagemModel
         return $labels[$status] ?? $status;
     }
 
+    /**
+     * @return array<string, string>
+     */
+    public function servicoLabels(): array
+    {
+        return [
+            'sites' => 'Sites',
+            'ecommerce' => 'E-commerce',
+            'sistemas' => 'Sistemas personalizados',
+            'automacao' => 'Automação',
+            'dashboards' => 'Dashboards',
+            'suporte' => 'Suporte',
+            'outro' => 'Outro',
+        ];
+    }
+
+    /**
+     * @return array<string, string>
+     */
+    public function orcamentoLabels(): array
+    {
+        return [
+            'ate_5' => 'Até R$ 5 mil',
+            '5_15' => 'R$ 5 mil a R$ 15 mil',
+            '15_40' => 'R$ 15 mil a R$ 40 mil',
+            'acima_40' => 'Acima de R$ 40 mil',
+            'a_combinar' => 'A combinar',
+        ];
+    }
+
+    public function servicoLabel(string $key): string
+    {
+        $labels = $this->servicoLabels();
+
+        return $labels[$key] ?? $key;
+    }
+
+    public function orcamentoLabel(string $key): string
+    {
+        $labels = $this->orcamentoLabels();
+
+        return $labels[$key] ?? $key;
+    }
+
     public function save(array $data): bool
     {
-        $sql = 'INSERT INTO mensagens_contato (nome, email, mensagem, criado_em, status)
-                VALUES (:nome, :email, :mensagem, NOW(), :status)';
+        $sql = 'INSERT INTO mensagens_contato
+                    (nome, email, empresa, whatsapp, servico_desejado, orcamento, mensagem, criado_em, status)
+                VALUES
+                    (:nome, :email, :empresa, :whatsapp, :servico_desejado, :orcamento, :mensagem, NOW(), :status)';
 
         $stmt = $this->db->prepare($sql);
 
+        $empresa = trim((string) ($data['empresa'] ?? ''));
+        $whatsapp = trim((string) ($data['whatsapp'] ?? ''));
+        $servico = trim((string) ($data['servico_desejado'] ?? ''));
+        $orcamento = trim((string) ($data['orcamento'] ?? ''));
+
         return $stmt->execute([
-            'nome'      => $data['nome'],
-            'email'     => $data['email'],
-            'mensagem'  => $data['mensagem'],
-            'status'    => 'novo',
+            'nome' => $data['nome'],
+            'email' => $data['email'],
+            'empresa' => $empresa !== '' ? $empresa : null,
+            'whatsapp' => $whatsapp !== '' ? $whatsapp : null,
+            'servico_desejado' => $servico !== '' ? $servico : null,
+            'orcamento' => $orcamento !== '' ? $orcamento : null,
+            'mensagem' => $data['mensagem'],
+            'status' => 'novo',
         ]);
     }
 
@@ -88,7 +143,7 @@ class MensagemModel
      */
     public function listFiltered(string $status, bool $pendingReturns): array
     {
-        $sql = 'SELECT id, nome, email, mensagem, criado_em, status, anotacao_interna, proximo_contato, atualizado_em
+        $sql = 'SELECT id, nome, email, empresa, whatsapp, servico_desejado, orcamento, mensagem, criado_em, status, anotacao_interna, proximo_contato, atualizado_em
                 FROM mensagens_contato
                 WHERE 1=1';
         $params = [];
@@ -131,7 +186,7 @@ class MensagemModel
         }
 
         $stmt = $this->db->prepare(
-            'SELECT id, nome, email, mensagem, criado_em, status, anotacao_interna, proximo_contato, atualizado_em
+            'SELECT id, nome, email, empresa, whatsapp, servico_desejado, orcamento, mensagem, criado_em, status, anotacao_interna, proximo_contato, atualizado_em
              FROM mensagens_contato
              WHERE id = :id
              LIMIT 1'

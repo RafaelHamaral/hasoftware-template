@@ -98,6 +98,7 @@ class ConfigController
         $data = [
             'mensagens' => $model->listFiltered($status, $pendingReturns),
             'statusLabels' => $model->statusLabels(),
+            'servicoLabels' => $model->servicoLabels(),
             'filtroStatus' => $status,
             'filtroRetornos' => $pendingReturns,
             'canEdit' => $this->canEditContato(),
@@ -130,6 +131,8 @@ class ConfigController
             'item' => $item,
             'historico' => $model->listHistory($id),
             'statusLabels' => $model->statusLabels(),
+            'servicoLabels' => $model->servicoLabels(),
+            'orcamentoLabels' => $model->orcamentoLabels(),
             'canEdit' => $this->canEditContato(),
             'userName' => $_SESSION['user_name'],
         ];

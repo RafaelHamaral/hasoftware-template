@@ -291,9 +291,34 @@ require BASE_PATH . '/app/views/partials/config-flash.php';
             <form class="contact__form" id="contactForm" action="<?= BASE_URL ?>contato/enviar" method="post">
                 <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrfToken ?? '', ENT_QUOTES, 'UTF-8') ?>">
                 <label for="name" class="contact__form-label">Nome</label>
-                <input type="text" id="name" name="name" class="contact__form-input" required placeholder="Seu nome">
+                <input type="text" id="name" name="name" class="contact__form-input" required placeholder="Seu nome" value="<?= htmlspecialchars((string) ($contactDraft['name'] ?? ''), ENT_QUOTES, 'UTF-8') ?>">
                 <label for="email" class="contact__form-label">E-mail</label>
-                <input type="email" id="email" name="email" class="contact__form-input" required placeholder="seu@email.com">
+                <input type="email" id="email" name="email" class="contact__form-input" required placeholder="seu@email.com" value="<?= htmlspecialchars((string) ($contactDraft['email'] ?? ''), ENT_QUOTES, 'UTF-8') ?>">
+                <label for="empresa" class="contact__form-label">Empresa</label>
+                <input type="text" id="empresa" name="empresa" class="contact__form-input" required maxlength="180" placeholder="Nome da empresa" value="<?= htmlspecialchars((string) ($contactDraft['empresa'] ?? ''), ENT_QUOTES, 'UTF-8') ?>">
+                <label for="whatsapp" class="contact__form-label">WhatsApp</label>
+                <input type="tel" id="whatsapp" name="whatsapp" class="contact__form-input" required inputmode="tel" autocomplete="tel" placeholder="DDD + número" value="<?= htmlspecialchars((string) ($contactDraft['whatsapp'] ?? ''), ENT_QUOTES, 'UTF-8') ?>">
+                <label for="servico" class="contact__form-label">Serviço desejado</label>
+                <select id="servico" name="servico" class="contact__form-input" required>
+                    <option value="">Selecione</option>
+                    <?php foreach (($servicoOpcoes ?? []) as $servicoValue => $servicoLabel): ?>
+                        <option value="<?= htmlspecialchars($servicoValue, ENT_QUOTES, 'UTF-8') ?>"<?= ($contactServico ?? '') === $servicoValue ? ' selected' : '' ?>>
+                            <?= htmlspecialchars($servicoLabel, ENT_QUOTES, 'UTF-8') ?>
+                        </option>
+                    <?php endforeach; ?>
+                </select>
+                <label for="orcamento" class="contact__form-label">Orçamento previsto (opcional)</label>
+                <select id="orcamento" name="orcamento" class="contact__form-input">
+                    <option value="">Não informar</option>
+                    <?php
+                    $orcamentoAtual = (string) ($contactDraft['orcamento'] ?? '');
+                    foreach (($orcamentoOpcoes ?? []) as $orcamentoValue => $orcamentoLabel):
+                    ?>
+                        <option value="<?= htmlspecialchars($orcamentoValue, ENT_QUOTES, 'UTF-8') ?>"<?= $orcamentoAtual === $orcamentoValue ? ' selected' : '' ?>>
+                            <?= htmlspecialchars($orcamentoLabel, ENT_QUOTES, 'UTF-8') ?>
+                        </option>
+                    <?php endforeach; ?>
+                </select>
                 <label for="message" class="contact__form-label">Mensagem</label>
                 <textarea
                     id="message"
