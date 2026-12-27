@@ -45,6 +45,9 @@ require BASE_PATH . '/app/views/partials/header.php';
             <a href="<?= BASE_URL ?>config/propostas" class="dashboard-menu-item">
                 Propostas de clientes
             </a>
+            <a href="<?= BASE_URL ?>config/projetos-catalogo" class="dashboard-menu-item">
+                Catálogo de projetos
+            </a>
         <?php endif; ?>
 
         <?php if ($data['userType'] === 'admin'): ?>

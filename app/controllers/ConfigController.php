@@ -816,6 +816,165 @@ class ConfigController
         exit;
     }
 
+    public function projetosCatalogo(): void
+    {
+        $this->requireContatoEditor();
+        require_once BASE_PATH . '/app/models/ProjetoCatalogoModel.php';
+
+        $csrfToken = $this->csrfToken();
+        [$saveError, $saveSuccess] = $this->consumeFlash();
+        $model = new ProjetoCatalogoModel();
+        $edit = null;
+        $itens = [];
+        $statuses = $model->allowedStatuses();
+
+        try {
+            $editId = (int) ($_GET['id'] ?? 0);
+            $edit = $editId > 0 ? $model->findById($editId) : null;
+            $itens = $model->listAll();
+        } catch (Throwable $e) {
+            error_log('Catálogo de projetos: ' . $e->getMessage());
+            if ($saveError === '') {
+                $saveError = 'Aplique a migration do catálogo (php bin/migrate.php migrate).';
+            }
+        }
+
+        $data = [
+            'itens' => $itens,
+            'edit' => $edit,
+            'statuses' => $statuses,
+        ];
+        $isRestricted = true;
+        require BASE_PATH . '/app/views/config/projetos-catalogo.php';
+    }
+
+    public function salvarProjetoCatalogo(): void
+    {
+        $this->requireContatoEditor();
+        $this->requirePostCsrf('config/projetos-catalogo');
+        require_once BASE_PATH . '/app/models/ProjetoCatalogoModel.php';
+        $model = new ProjetoCatalogoModel();
+        $payload = $this->projetoCatalogoPayload($model, '');
+        if ($payload === null) {
+            header('Location: ' . BASE_URL . 'config/projetos-catalogo');
+            exit;
+        }
+        if (!$model->create($payload)) {
+            $_SESSION['config_flash_error'] = 'Não foi possível salvar o projeto.';
+            header('Location: ' . BASE_URL . 'config/projetos-catalogo');
+            exit;
+        }
+        $_SESSION['config_flash_success'] = 'Projeto incluído no catálogo.';
+        header('Location: ' . BASE_URL . 'config/projetos-catalogo');
+        exit;
+    }
+
+    public function atualizarProjetoCatalogo(): void
+    {
+        $this->requireContatoEditor();
+        $this->requirePostCsrf('config/projetos-catalogo');
+        require_once BASE_PATH . '/app/models/ProjetoCatalogoModel.php';
+        $model = new ProjetoCatalogoModel();
+        $id = (int) ($_POST['id'] ?? 0);
+        $atual = $model->findById($id);
+        if ($atual === null) {
+            $_SESSION['config_flash_error'] = 'Projeto não encontrado.';
+            header('Location: ' . BASE_URL . 'config/projetos-catalogo');
+            exit;
+        }
+        $payload = $this->projetoCatalogoPayload($model, (string) ($atual['imagem'] ?? ''));
+        if ($payload === null) {
+            header('Location: ' . BASE_URL . 'config/projetos-catalogo?id=' . $id);
+            exit;
+        }
+        if (!$model->update($id, $payload)) {
+            $_SESSION['config_flash_error'] = 'Não foi possível atualizar o projeto.';
+            header('Location: ' . BASE_URL . 'config/projetos-catalogo?id=' . $id);
+            exit;
+        }
+        $_SESSION['config_flash_success'] = 'Projeto atualizado.';
+        header('Location: ' . BASE_URL . 'config/projetos-catalogo');
+        exit;
+    }
+
+    public function excluirProjetoCatalogo(): void
+    {
+        $this->requireContatoEditor();
+        $this->requirePostCsrf('config/projetos-catalogo');
+        require_once BASE_PATH . '/app/models/ProjetoCatalogoModel.php';
+        $id = (int) ($_POST['id'] ?? 0);
+        $model = new ProjetoCatalogoModel();
+        if (!$model->delete($id)) {
+            $_SESSION['config_flash_error'] = 'Não foi possível excluir o projeto.';
+            header('Location: ' . BASE_URL . 'config/projetos-catalogo');
+            exit;
+        }
+        $_SESSION['config_flash_success'] = 'Projeto excluído do catálogo.';
+        header('Location: ' . BASE_URL . 'config/projetos-catalogo');
+        exit;
+    }
+
+    /**
+     * @return array<string, mixed>|null
+     */
+    private function projetoCatalogoPayload(ProjetoCatalogoModel $model, string $imagemAtual): ?array
+    {
+        $titulo = trim((string) ($_POST['titulo'] ?? ''));
+        $descricao = trim((string) ($_POST['descricao'] ?? ''));
+        $tecnologias = trim((string) ($_POST['tecnologias'] ?? ''));
+        $status = (string) ($_POST['status'] ?? '');
+        $demoRaw = trim((string) ($_POST['demo_url'] ?? ''));
+        $ordem = (int) ($_POST['ordem'] ?? 0);
+        $visivel = isset($_POST['visivel']);
+
+        if ($titulo === '' || $descricao === '') {
+            $_SESSION['config_flash_error'] = 'Preencha título e descrição.';
+            return null;
+        }
+        if (!isset($model->allowedStatuses()[$status])) {
+            $_SESSION['config_flash_error'] = 'Selecione um status válido.';
+            return null;
+        }
+        $demoUrl = $this->sanitizeDemoUrl($demoRaw);
+        if ($demoRaw !== '' && $demoUrl === '') {
+            $_SESSION['config_flash_error'] = 'A demonstração deve ser um âncora (#), um caminho do site (/) ou um endereço https.';
+            return null;
+        }
+        $upload = $this->salvarImagemInicio($imagemAtual, 'catalogo-');
+        if ($upload === false) {
+            return null;
+        }
+
+        return [
+            'titulo' => $titulo,
+            'descricao' => $descricao,
+            'tecnologias' => $tecnologias,
+            'status' => $status,
+            'imagem' => $upload,
+            'demo_url' => $demoUrl,
+            'ordem' => $ordem,
+            'visivel' => $visivel,
+        ];
+    }
+
+    private function sanitizeDemoUrl(string $raw): string
+    {
+        if ($raw === '') {
+            return '';
+        }
+        if (str_starts_with($raw, '#') && !str_contains($raw, ':')) {
+            return $raw;
+        }
+        if (str_starts_with($raw, '/') && !str_starts_with($raw, '//')) {
+            return $raw;
+        }
+        if (preg_match('#^https://#i', $raw) === 1) {
+            return $raw;
+        }
+
+        return '';
+    }
+
     public function inicio()
         {
             $this->requireContatoEditor();
@@ -867,7 +1026,7 @@ class ConfigController
     /**
      * @return string|false Nome do arquivo a persistir, ou false em erro de upload.
      */
-    private function salvarImagemInicio(string $imagemAtual)
+    private function salvarImagemInicio(string $imagemAtual, string $prefix = 'inicio-')
     {
         $file = $_FILES['imagem'] ?? null;
         if (!is_array($file) || ($file['error'] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_NO_FILE) {
@@ -904,7 +1063,8 @@ class ConfigController
             return false;
         }
 
-        $nome = 'inicio-' . date('YmdHis') . '-' . bin2hex(random_bytes(4)) . '.' . $extensoes[$mime];
+        $safePrefix = preg_match('/^[a-z0-9-]+$/i', $prefix) === 1 ? $prefix : 'inicio-';
+        $nome = $safePrefix . date('YmdHis') . '-' . bin2hex(random_bytes(4)) . '.' . $extensoes[$mime];
         $destino = $dir . '/' . $nome;
         if (!move_uploaded_file($tmp, $destino)) {
             $_SESSION['config_flash_error'] = 'Não foi possível salvar a imagem.';

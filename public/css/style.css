@@ -1811,9 +1811,106 @@ ul {
     font-size: 1.15rem;
 }
 
+/* ========== CATÁLOGO PÚBLICO DE PROJETOS ========== */
+.catalog {
+    padding-top: 6.5rem;
+}
+
+.catalog__lead {
+    max-width: 40rem;
+    margin-left: 0;
+    text-align: left;
+}
+
+.catalog__grid {
+    display: grid;
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+@media (min-width: 768px) {
+    .catalog__grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.catalog-card {
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    min-width: 0;
+}
+
+.catalog-card__image {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    background: var(--color-surface);
+}
+
+.catalog-card__image--empty {
+    background: linear-gradient(135deg, var(--color-surface) 0%, var(--color-bg-elevated) 100%);
+}
+
+.catalog-card__body {
+    padding: 1.25rem 1.25rem 1.4rem;
+}
+
+.catalog-card__status {
+    margin: 0 0 0.45rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+}
+
+.catalog-card__title {
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin: 0 0 0.5rem;
+}
+
+.catalog-card__desc {
+    margin: 0 0 0.85rem;
+    font-size: 0.95rem;
+    color: var(--color-text-muted);
+    line-height: 1.55;
+}
+
+.catalog-card__tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 0 0 0.9rem;
+    padding: 0;
+    list-style: none;
+}
+
+.catalog-card__tech li {
+    font-size: 0.78rem;
+    padding: 0.2rem 0.5rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    color: var(--color-text-muted);
+}
+
+.catalog-card__demo {
+    font-weight: 600;
+    color: var(--color-accent);
+}
+
+.catalog-card__demo:hover,
+.catalog-card__demo:focus {
+    color: var(--color-accent-hover);
+}
+
 /* ========== PAINEL DE VENDAS (DEMONSTRAÇÃO PÚBLICA) ========== */
 .demo-panel {
-    padding-top: 6.5rem;
+    padding-top: 3.5rem;
 }
 
 .demo-panel__badge {
