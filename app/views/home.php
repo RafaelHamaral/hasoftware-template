@@ -240,6 +240,35 @@ require BASE_PATH . '/app/views/partials/config-flash.php';
     </div>
 </section>
 
+<section class="method section" id="metodologia">
+    <div class="container">
+        <h2 class="section__title section__title--center">Como trabalhamos</h2>
+        <p class="section__subtitle">Cinco etapas claras, do entendimento do problema à entrada em produção.</p>
+        <ol class="method__steps">
+            <li class="method__step">
+                <h3 class="method__name">Diagnóstico</h3>
+                <p class="method__desc">Levantamos o contexto, as rotinas atuais e o que precisa ser resolvido, sem pressupor uma ferramenta pronta.</p>
+            </li>
+            <li class="method__step">
+                <h3 class="method__name">Planejamento</h3>
+                <p class="method__desc">Definimos escopo, prioridades e o caminho de entrega alinhado ao seu processo.</p>
+            </li>
+            <li class="method__step">
+                <h3 class="method__name">Desenvolvimento</h3>
+                <p class="method__desc">Construímos a solução sob medida, com acompanhamento direto durante o trabalho.</p>
+            </li>
+            <li class="method__step">
+                <h3 class="method__name">Validação</h3>
+                <p class="method__desc">Revisamos juntos o que foi feito, ajustamos o que faltar e confirmamos que atende ao combinado.</p>
+            </li>
+            <li class="method__step">
+                <h3 class="method__name">Implantação</h3>
+                <p class="method__desc">Colocamos em uso no ambiente real e combinamos o suporte após a entrega.</p>
+            </li>
+        </ol>
+    </div>
+</section>
+
 <section class="contact section" id="contato">
     <div class="container contact__container">
         <div class="contact__info">
