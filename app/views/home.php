@@ -13,32 +13,37 @@ require BASE_PATH . '/app/views/partials/config-flash.php';
     <div class="hero__overlay"></div>
     <div class="hero__bg"></div>
     <div class="container hero__content">
-    <h1 class="hero__title">
-        <span class="hero__heading<?= !empty($data['inicio']['imagem']) ? ' hero__heading--with-logo' : '' ?>">
-            <?php if (!empty($data['inicio']['imagem'])): ?>
+        <h1 class="hero__title">
+            <span class="hero__heading">
                 <img
-                    src="<?= BASE_URL ?>uploads/<?= htmlspecialchars($data['inicio']['imagem'], ENT_QUOTES, 'UTF-8') ?>"
+                    src="<?= BASE_URL ?><?= !empty($data['inicio']['imagem'])
+                        ? 'uploads/' . htmlspecialchars($data['inicio']['imagem'], ENT_QUOTES, 'UTF-8')
+                        : 'assets/images/brand/logo-ha-icon.png' ?>"
                     alt=""
-                    width="100"
-                    height="100"
+                    width="160"
+                    height="56"
                     class="hero__logo"
                     decoding="async"
                 >
-            <?php endif; ?>
-            <span class="hero__heading-text"><?= htmlspecialchars(
-                !empty($data['inicio']['titulo'])
-                    ? $data['inicio']['titulo']
-                    : 'H. A Consultoria & Desenvolvimento',
-                ENT_QUOTES,
-                'UTF-8'
-            ) ?></span>
-        </span>
-    </h1>      
-    <p class="hero__tagline"><?= htmlspecialchars(($data['inicio']['subtitulo'] ?? '') ?: 'Transformando ideias em resultados. Soluções que fazem a diferença para o seu negócio.', ENT_QUOTES, 'UTF-8') ?></p>
-        <a href="#servicos" class="btn btn--primary hero__cta"><?= htmlspecialchars(($data['inicio']['botao_inicio'] ?? '') ?: 'Conheça nossos serviços', ENT_QUOTES, 'UTF-8') ?></a>
-    </div>
-    <div class="hero__scroll" aria-hidden="true">
-        <span class="hero__scroll-line"></span>
+                <span class="hero__heading-text"><?= htmlspecialchars(
+                    !empty($data['inicio']['titulo'])
+                        ? $data['inicio']['titulo']
+                        : 'Consultoria & Desenvolvimento de Software',
+                    ENT_QUOTES,
+                    'UTF-8'
+                ) ?></span>
+            </span>
+        </h1>
+        <p class="hero__tagline"><?= htmlspecialchars(($data['inicio']['subtitulo'] ?? '') ?: 'Transformando ideias em resultados. Soluções que fazem a diferença para o seu negócio.', ENT_QUOTES, 'UTF-8') ?></p>
+        <div class="hero__actions">
+            <a href="#contato" class="btn btn--primary hero__cta"><?= htmlspecialchars(($data['inicio']['botao_inicio'] ?? '') ?: 'Pedir orçamento', ENT_QUOTES, 'UTF-8') ?></a>
+            <a href="<?= BASE_URL ?>projetos" class="btn btn--ghost hero__cta">Ver projetos</a>
+        </div>
+        <ul class="hero__benefits">
+            <li>Software sob medida para o seu processo</li>
+            <li>Atendimento direto com quem desenvolve</li>
+            <li>Suporte contínuo após a entrega</li>
+        </ul>
     </div>
 </section>
 

@@ -285,13 +285,12 @@ ul {
 /* ========== HERO SECTION ========== */
 .hero {
     position: relative;
-    min-height: 100vh;
-    min-height: 100svh;
+    min-height: 0;
     display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 6rem 0 4rem;
+    align-items: flex-end;
+    justify-content: flex-start;
+    text-align: left;
+    padding: 5.75rem 0 2.25rem;
 }
 
 .hero__bg {
@@ -316,9 +315,10 @@ ul {
     z-index: 1;
     display: flex;
     flex-direction: column;
-    align-items: center;
+    align-items: flex-start;
     width: 100%;
-    text-align: center;
+    max-width: 40rem;
+    text-align: left;
 }
 
 .hero__title {
@@ -326,9 +326,9 @@ ul {
     font-size: clamp(1.55rem, 4.8vw, 3.25rem);
     font-weight: 700;
     letter-spacing: -0.03em;
-    margin: 0 auto 1rem;
+    margin: 0 0 0.75rem;
     width: 100%;
-    text-align: center;
+    text-align: left;
     opacity: 0;
     animation: fadeInUp 0.8s ease forwards;
 }
@@ -336,18 +336,18 @@ ul {
 .hero__heading {
     display: flex;
     flex-direction: column;
-    align-items: center;
-    justify-content: center;
+    align-items: flex-start;
+    justify-content: flex-start;
     gap: 0.75rem;
     width: 100%;
-    text-align: center;
+    text-align: left;
 }
 
 .hero__logo {
     display: block;
     width: auto;
     height: 4.25rem;
-    margin-inline: auto;
+    margin: 0;
     flex-shrink: 0;
     object-fit: contain;
 }
@@ -355,47 +355,108 @@ ul {
 .hero__heading-text {
     display: block;
     box-sizing: border-box;
-    width: min(100%, 34ch);
-    margin-inline: auto;
+    width: min(100%, 18ch);
+    margin: 0;
     line-height: 1.15;
-    text-align: center;
+    text-align: left;
     text-wrap: balance;
     overflow-wrap: break-word;
 }
 
 @media (max-width: 767px) {
     .hero {
-        padding: 5.5rem 0 3.5rem;
-        min-height: auto;
-        min-height: 100svh;
+        padding: 5.25rem 0 2rem;
+        min-height: 0;
+        text-align: center;
+    }
+
+    .hero__content {
+        align-items: center;
+        max-width: none;
+        text-align: center;
+        margin-inline: auto;
     }
 
     .hero__title {
         font-size: clamp(1.45rem, 8vw, 2.15rem);
+        text-align: center;
+    }
+
+    .hero__heading {
+        align-items: center;
+        text-align: center;
     }
 
     .hero__heading-text {
-        width: min(100%, 34ch);
+        width: min(100%, 18ch);
+        text-align: center;
+        margin-inline: auto;
     }
 
     .hero__logo {
         height: 3.15rem;
+        margin-inline: auto;
     }
 }
 
 .hero__tagline {
-    font-size: clamp(1rem, 2vw, 1.25rem);
+    font-size: clamp(1rem, 2vw, 1.2rem);
     color: var(--color-text-muted);
-    max-width: 540px;
-    margin: 0 auto 2rem;
-    line-height: 1.7;
+    max-width: 36rem;
+    margin: 0 0 1.25rem;
+    line-height: 1.6;
     opacity: 0;
     animation: fadeInUp 0.8s ease 0.2s forwards;
+}
+
+.hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
 }
 
 .hero__cta {
     opacity: 0;
     animation: fadeInUp 0.8s ease 0.4s forwards;
+}
+
+.hero__benefits {
+    display: grid;
+    gap: 0.65rem;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.hero__benefits li {
+    padding: 0.55rem 0 0.55rem 0.85rem;
+    border-left: 2px solid var(--color-accent);
+    color: var(--color-text-muted);
+    font-size: 0.92rem;
+    line-height: 1.4;
+}
+
+@media (min-width: 768px) {
+    .hero__benefits {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1rem;
+    }
+}
+
+@media (max-width: 767px) {
+    .hero__tagline {
+        margin-inline: auto;
+    }
+
+    .hero__actions {
+        justify-content: center;
+    }
+
+    .hero__benefits li {
+        text-align: left;
+    }
 }
 
 .hero__scroll {
@@ -462,6 +523,18 @@ ul {
 .btn--primary:hover {
     background: var(--color-accent-hover);
     box-shadow: 0 8px 24px rgba(99, 102, 241, 0.35);
+}
+
+.btn--ghost {
+    background: transparent;
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
+}
+
+.btn--ghost:hover {
+    border-color: var(--color-accent);
+    color: var(--color-text);
+    box-shadow: none;
 }
 
 /* ========== SEÇÕES GENÉRICAS ========== */
