@@ -15,7 +15,9 @@ class PropostaPublicaController
         $saveSuccess = $_SESSION['proposta_public_success'] ?? '';
         unset($_SESSION['proposta_public_error'], $_SESSION['proposta_public_success']);
 
-        $title = 'Proposta';
+        $title = 'Proposta | H.A Consultoria';
+        $metaRobots = 'noindex, nofollow';
+        $metaDescription = 'Proposta comercial acessível somente pelo link enviado.';
         $status = $resolved['status'];
 
         if ($status !== 'ok') {

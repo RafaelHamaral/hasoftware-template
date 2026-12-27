@@ -19,6 +19,7 @@ class HomeController
             : $experienceYears . ($experienceYears === 1 ? ' ano' : ' anos') . ' de atuação';
 
         $title = 'H.A Consultoria & Desenvolvimento | Soluções Profissionais';
+        $metaDescription = 'Consultoria e desenvolvimento de software sob medida: sites, e-commerce, sistemas, automação, dashboards e suporte. Peça um orçamento.';
 
         $model = new ConfigModel();
 
@@ -122,6 +123,12 @@ class HomeController
         $mensagemModel = new MensagemModel();
         $servicos = $mensagemModel->servicoLabels();
         $orcamentos = $mensagemModel->orcamentoLabels();
+
+        if (mb_strlen($nome) > 180 || mb_strlen($email) > 180) {
+            $_SESSION['contato_form_error'] = 'Nome ou e-mail são longos demais.';
+            header('Location: ' . BASE_URL . '#contato');
+            exit;
+        }
 
         if ($nome === '' || $email === '' || $empresa === '' || $whatsappRaw === '' || $servico === '' || $mensagem === '') {
             $_SESSION['contato_form_error'] = 'Preencha nome, e-mail, empresa, WhatsApp, serviço e mensagem. O orçamento é opcional.';

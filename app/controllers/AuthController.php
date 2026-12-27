@@ -22,7 +22,9 @@ class AuthController
         }
         $csrfToken = $_SESSION['csrf_token'];
 
-        $title = 'Login | H. A Consultoria & Desenvolvimento';
+        $title = 'Login | H.A Consultoria';
+        $metaRobots = 'noindex, nofollow';
+        $metaDescription = 'Acesso à área restrita da H.A Consultoria.';
         require BASE_PATH . '/app/views/login.php';
     }
 

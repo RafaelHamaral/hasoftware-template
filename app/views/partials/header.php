@@ -4,8 +4,13 @@
  * Cabeçalho compartilhado (head + menu).
  * Usa $title e BASE_URL (definidos por quem inclui).
  */
-$title = $title ?? 'H. A Consultoria & Desenvolvimento';
+$title = $title ?? 'H.A Consultoria & Desenvolvimento';
 $base = defined('BASE_URL') ? BASE_URL : '';
+$metaDescription = $metaDescription ?? 'Consultoria e desenvolvimento de software sob medida: sites, sistemas, automação e suporte. Peça um orçamento.';
+$requestHost = (string) ($_SERVER['HTTP_HOST'] ?? '');
+$requestHttps = !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off';
+$siteOrigin = $requestHost !== '' ? (($requestHttps ? 'https' : 'http') . '://' . $requestHost) : '';
+$ogImage = ($siteOrigin !== '' ? $siteOrigin : rtrim((string) $base, '/')) . '/assets/images/brand/logo-ha-icon.png';
 
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
@@ -13,6 +18,7 @@ if (session_status() === PHP_SESSION_NONE) {
 
 $isLogged = !empty($_SESSION['user_id']);
 $isRestricted = !empty($isRestricted);
+$metaRobots = $metaRobots ?? ($isRestricted ? 'noindex, nofollow' : 'index, follow');
 
 if (!isset($siteSocialLinks) || !is_array($siteSocialLinks)) {
     $siteSocialLinks = [];
@@ -44,8 +50,15 @@ $bodyClassAttr = $bodyClasses !== [] ? ' class="' . htmlspecialchars(implode(' '
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Site institucional - Conheça nossos serviços e entre em contato.">
+    <meta name="description" content="<?= htmlspecialchars($metaDescription, ENT_QUOTES, 'UTF-8') ?>">
+    <meta name="robots" content="<?= htmlspecialchars($metaRobots, ENT_QUOTES, 'UTF-8') ?>">
     <title><?= htmlspecialchars($title, ENT_QUOTES, 'UTF-8') ?></title>
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="<?= htmlspecialchars($title, ENT_QUOTES, 'UTF-8') ?>">
+    <meta property="og:description" content="<?= htmlspecialchars($metaDescription, ENT_QUOTES, 'UTF-8') ?>">
+    <meta property="og:image" content="<?= htmlspecialchars($ogImage, ENT_QUOTES, 'UTF-8') ?>">
+    <meta name="twitter:card" content="summary">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -64,6 +77,7 @@ $bodyClassAttr = $bodyClasses !== [] ? ' class="' . htmlspecialchars(implode(' '
     <meta name="theme-color" content="#0d0d0f">
 </head>
 <body<?= $bodyClassAttr ?>>
+    <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
     <?php if ($isRestricted): ?>
         <button
             type="button"
@@ -86,6 +100,7 @@ $bodyClassAttr = $bodyClasses !== [] ? ' class="' . htmlspecialchars(implode(' '
                     width="118"
                     height="42"
                     decoding="async"
+                    fetchpriority="high"
                 >
                 <span class="header__logo-text">
                     <span class="header__logo-name">Consultoria</span>
@@ -93,13 +108,13 @@ $bodyClassAttr = $bodyClasses !== [] ? ' class="' . htmlspecialchars(implode(' '
                 </span>
             </a>
 
-            <button class="header__toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">
+            <button class="header__toggle" id="menuToggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="mainNav">
                 <span class="header__toggle-bar"></span>
                 <span class="header__toggle-bar"></span>
                 <span class="header__toggle-bar"></span>
             </button>
 
-            <nav class="nav" id="mainNav">
+            <nav class="nav" id="mainNav" aria-label="Principal">
                 <ul class="nav__list">
                     <li><a href="<?= $base ? $base . '#inicio' : 'index.php#inicio' ?>" class="nav__link">Início</a></li>
                     <li><a href="<?= $base ? $base . '#sobre' : 'index.php#sobre' ?>" class="nav__link">Sobre</a></li>
@@ -136,4 +151,4 @@ $bodyClassAttr = $bodyClasses !== [] ? ' class="' . htmlspecialchars(implode(' '
             </nav>
         </div>
     </header>
-    <main>
+    <main id="conteudo" tabindex="-1">

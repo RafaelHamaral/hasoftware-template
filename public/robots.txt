@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /login
+Disallow: /authenticate
+Disallow: /area-restrita
+Disallow: /config
+Disallow: /logout

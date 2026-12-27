@@ -56,6 +56,31 @@ body {
     min-width: 0;
 }
 
+.skip-link {
+    position: fixed;
+    left: 0.75rem;
+    top: 0.75rem;
+    z-index: 2000;
+    padding: 0.65rem 1rem;
+    background: var(--color-accent);
+    color: #fff;
+    font-weight: 600;
+    border-radius: var(--radius-sm);
+    min-height: 44px;
+    transform: translateY(-200%);
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+    transform: none;
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+}
+
+main:focus {
+    outline: none;
+}
+
 img {
     max-width: 100%;
     height: auto;

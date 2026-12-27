@@ -40,7 +40,8 @@ class ProjetosController
         ];
 
         $items = array_merge([$builtinDemo], $catalog);
-        $title = 'Projetos';
+        $title = 'Projetos | H.A Consultoria';
+        $metaDescription = 'Catálogo de demonstrações e trabalhos cadastrados. O painel de vendas usa dados fictícios e não representa cliente real.';
 
         require BASE_PATH . '/app/views/projetos.php';
     }

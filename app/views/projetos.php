@@ -37,7 +37,7 @@ $items = $items ?? [];
                         <img
                             class="catalog-card__image"
                             src="<?= BASE_URL ?>uploads/<?= htmlspecialchars($image, ENT_QUOTES, 'UTF-8') ?>"
-                            alt=""
+                            alt="<?= htmlspecialchars((string) ($item['titulo'] ?? 'Projeto'), ENT_QUOTES, 'UTF-8') ?>"
                             width="640"
                             height="360"
                             loading="lazy"
@@ -61,7 +61,14 @@ $items = $items ?? [];
                             </ul>
                         <?php endif; ?>
                         <?php if ($demoUrl !== ''): ?>
-                            <a class="catalog-card__demo" href="<?= htmlspecialchars($demoUrl, ENT_QUOTES, 'UTF-8') ?>">Ver demonstração</a>
+                            <a
+                                class="catalog-card__demo"
+                                href="<?= htmlspecialchars($demoUrl, ENT_QUOTES, 'UTF-8') ?>"
+                                <?php if (preg_match('#^https://#i', $demoUrl)): ?>
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                <?php endif; ?>
+                            >Ver demonstração</a>
                         <?php endif; ?>
                     </div>
                 </article>

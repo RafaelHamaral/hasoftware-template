@@ -24,6 +24,7 @@ require BASE_PATH . '/app/views/partials/config-flash.php';
                     height="56"
                     class="hero__logo"
                     decoding="async"
+                    fetchpriority="high"
                 >
                 <span class="hero__heading-text"><?= htmlspecialchars(
                     !empty($data['inicio']['titulo'])
@@ -336,13 +337,13 @@ require BASE_PATH . '/app/views/partials/config-flash.php';
             <form class="contact__form" id="contactForm" action="<?= BASE_URL ?>contato/enviar" method="post">
                 <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrfToken ?? '', ENT_QUOTES, 'UTF-8') ?>">
                 <label for="name" class="contact__form-label">Nome</label>
-                <input type="text" id="name" name="name" class="contact__form-input" required placeholder="Seu nome" value="<?= htmlspecialchars((string) ($contactDraft['name'] ?? ''), ENT_QUOTES, 'UTF-8') ?>">
+                <input type="text" id="name" name="name" class="contact__form-input" required maxlength="180" autocomplete="name" placeholder="Seu nome" value="<?= htmlspecialchars((string) ($contactDraft['name'] ?? ''), ENT_QUOTES, 'UTF-8') ?>">
                 <label for="email" class="contact__form-label">E-mail</label>
-                <input type="email" id="email" name="email" class="contact__form-input" required placeholder="seu@email.com" value="<?= htmlspecialchars((string) ($contactDraft['email'] ?? ''), ENT_QUOTES, 'UTF-8') ?>">
+                <input type="email" id="email" name="email" class="contact__form-input" required maxlength="180" autocomplete="email" placeholder="seu@email.com" value="<?= htmlspecialchars((string) ($contactDraft['email'] ?? ''), ENT_QUOTES, 'UTF-8') ?>">
                 <label for="empresa" class="contact__form-label">Empresa</label>
-                <input type="text" id="empresa" name="empresa" class="contact__form-input" required maxlength="180" placeholder="Nome da empresa" value="<?= htmlspecialchars((string) ($contactDraft['empresa'] ?? ''), ENT_QUOTES, 'UTF-8') ?>">
+                <input type="text" id="empresa" name="empresa" class="contact__form-input" required maxlength="180" autocomplete="organization" placeholder="Nome da empresa" value="<?= htmlspecialchars((string) ($contactDraft['empresa'] ?? ''), ENT_QUOTES, 'UTF-8') ?>">
                 <label for="whatsapp" class="contact__form-label">WhatsApp</label>
-                <input type="tel" id="whatsapp" name="whatsapp" class="contact__form-input" required inputmode="tel" autocomplete="tel" placeholder="DDD + número" value="<?= htmlspecialchars((string) ($contactDraft['whatsapp'] ?? ''), ENT_QUOTES, 'UTF-8') ?>">
+                <input type="tel" id="whatsapp" name="whatsapp" class="contact__form-input" required maxlength="20" inputmode="tel" autocomplete="tel" placeholder="DDD + número" value="<?= htmlspecialchars((string) ($contactDraft['whatsapp'] ?? ''), ENT_QUOTES, 'UTF-8') ?>">
                 <label for="servico" class="contact__form-label">Serviço desejado</label>
                 <select id="servico" name="servico" class="contact__form-input" required>
                     <option value="">Selecione</option>
@@ -371,6 +372,7 @@ require BASE_PATH . '/app/views/partials/config-flash.php';
                     class="contact__form-input contact__form-textarea"
                     rows="4"
                     required
+                    maxlength="5000"
                     placeholder="Como podemos ajudar?"
                     data-draft-key="hasoftware_contato_message"
                     data-painel-message="<?= htmlspecialchars($painelCtaMessage ?? '', ENT_QUOTES, 'UTF-8') ?>"
@@ -400,8 +402,11 @@ require BASE_PATH . '/app/views/partials/config-flash.php';
             <a
                 href="<?= htmlspecialchars($whatsAppUrl, ENT_QUOTES, 'UTF-8') ?>"
                 class="btn btn--primary"
-                target="_blank"
-                rel="noopener noreferrer">
+                <?php if (!empty($whatsAppNumber)): ?>
+                    target="_blank"
+                    rel="noopener noreferrer"
+                <?php endif; ?>
+            >
                 Agendar consultoria pelo WhatsApp
             </a>
         </div>
