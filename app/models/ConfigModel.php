@@ -109,6 +109,9 @@ class ConfigModel
             'email' => '',
             'telefone' => '',
             'whatsapp' => '',
+            'instagram' => '',
+            'linkedin' => '',
+            'facebook' => '',
             'email_label' => 'E-mail',
             'whatsapp_label' => 'WhatsApp',
             'telefone_label' => 'Telefone',
@@ -133,6 +136,9 @@ class ConfigModel
             'email'     => $data['email'],
             'telefone'  => $data['telefone'],
             'whatsapp'  => $data['whatsapp'],
+            'instagram' => $data['instagram'] ?? '',
+            'linkedin'  => $data['linkedin'] ?? '',
+            'facebook'  => $data['facebook'] ?? '',
         ];
 
         $stmt = $this->db->prepare('SELECT id FROM dados_contato WHERE id = 1 LIMIT 1');
@@ -144,13 +150,16 @@ class ConfigModel
                         descricao = :descricao,
                         email = :email,
                         telefone = :telefone,
-                        whatsapp = :whatsapp
+                        whatsapp = :whatsapp,
+                        instagram = :instagram,
+                        linkedin = :linkedin,
+                        facebook = :facebook
                     WHERE id = 1';
         } else {
             $sql = 'INSERT INTO dados_contato
-                        (id, titulo, descricao, email, telefone, whatsapp)
+                        (id, titulo, descricao, email, telefone, whatsapp, instagram, linkedin, facebook)
                     VALUES
-                        (1, :titulo, :descricao, :email, :telefone, :whatsapp)';
+                        (1, :titulo, :descricao, :email, :telefone, :whatsapp, :instagram, :linkedin, :facebook)';
         }
 
         return $this->db->prepare($sql)->execute($params);

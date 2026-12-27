@@ -14,6 +14,19 @@ if (session_status() === PHP_SESSION_NONE) {
 $isLogged = !empty($_SESSION['user_id']);
 $isRestricted = !empty($isRestricted);
 
+if (!isset($siteSocialLinks) || !is_array($siteSocialLinks)) {
+    $siteSocialLinks = [];
+    if (defined('BASE_PATH')) {
+        try {
+            require_once BASE_PATH . '/app/models/ConfigModel.php';
+            require_once BASE_PATH . '/app/helpers/site_social.php';
+            $siteSocialLinks = site_social_links((new ConfigModel())->getContato());
+        } catch (Throwable $e) {
+            $siteSocialLinks = [];
+        }
+    }
+}
+
 $bodyClasses = [];
 if (!empty($bodyClass)) {
     $bodyClasses[] = $bodyClass;

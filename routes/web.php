@@ -6,6 +6,7 @@ $router->get('/', [HomeController::class, 'index']);
 $router->get('/index.php', [HomeController::class, 'index']);
 $router->post('/contato/enviar', [HomeController::class, 'enviarContato']);
 $router->get('/projetos', [ProjetosController::class, 'index']);
+$router->get('/privacidade', [PageController::class, 'privacidade']);
 
 // 🔐 AUTENTICAÇÃO
 $router->get('/login', [AuthController::class, 'login']);

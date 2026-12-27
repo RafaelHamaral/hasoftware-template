@@ -11,14 +11,22 @@ $base = defined('BASE_URL') ? BASE_URL : '';
                 <a href="<?= $base ? $base . '#servicos' : 'index.php#servicos' ?>">Serviços</a>
                 <a href="<?= $base ? $base . '#metodologia' : 'index.php#metodologia' ?>">Metodologia</a>
                 <a href="<?= $base ?>projetos">Projetos</a>
+                <a href="<?= $base ? $base . '#faq' : 'index.php#faq' ?>">FAQ</a>
                 <a href="<?= $base ? $base . '#contato' : 'index.php#contato' ?>">Contato</a>
+                <a href="<?= $base ?>privacidade">Privacidade</a>
                 <a href="#cookie-banner" id="cookiePreferencesLink">Preferências de cookies</a>
             </div>
+            <?php if (!empty($siteSocialLinks) && is_array($siteSocialLinks)): ?>
             <div class="footer__social">
-                <a href="#" aria-label="Instagram">Instagram</a>
-                <a href="#" aria-label="LinkedIn">LinkedIn</a>
-                <a href="#" aria-label="Facebook">Facebook</a>
+                <?php foreach ($siteSocialLinks as $social): ?>
+                    <a
+                        href="<?= htmlspecialchars((string) ($social['url'] ?? ''), ENT_QUOTES, 'UTF-8') ?>"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    ><?= htmlspecialchars((string) ($social['label'] ?? ''), ENT_QUOTES, 'UTF-8') ?></a>
+                <?php endforeach; ?>
             </div>
+            <?php endif; ?>
             <p class="footer__copy">&copy; <span id="currentYear"></span> Rafael H. Amaral. Todos os direitos reservados.</p>
         </div>
     </footer>
@@ -40,6 +48,7 @@ $base = defined('BASE_URL') ? BASE_URL : '';
                     Também guardamos, só neste navegador, um rascunho da mensagem de contato.
                     Fontes e ícones vêm da Google Fonts e da Font Awesome (Cloudflare) para o visual da página.
                     Não usamos cookies de anúncio nem de medição.
+                    Detalhes em <a href="<?= htmlspecialchars($base, ENT_QUOTES, 'UTF-8') ?>privacidade">Privacidade e cookies</a>.
                 </p>
             </div>
             <div class="cookie-banner__actions">

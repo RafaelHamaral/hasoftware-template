@@ -1952,6 +1952,71 @@ ul {
     font-size: 1.15rem;
 }
 
+/* ========== FAQ ========== */
+.faq__list {
+    max-width: 40rem;
+    margin: 2rem auto 0;
+}
+
+.faq__item {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-bg-card);
+    margin-bottom: 0.65rem;
+    padding: 0.35rem 1rem 0.35rem;
+}
+
+.faq__item summary {
+    cursor: pointer;
+    font-weight: 600;
+    padding: 0.7rem 0;
+    list-style: none;
+}
+
+.faq__item summary::-webkit-details-marker {
+    display: none;
+}
+
+.faq__item p {
+    margin: 0 0 0.85rem;
+    color: var(--color-text-muted);
+    font-size: 0.95rem;
+}
+
+.legal {
+    padding-top: 6.5rem;
+}
+
+.legal__container {
+    max-width: 40rem;
+}
+
+.legal__lead {
+    text-align: left;
+    margin-left: 0;
+}
+
+.legal__heading {
+    font-family: var(--font-heading);
+    font-size: 1.15rem;
+    margin: 1.5rem 0 0.5rem;
+}
+
+.legal__list {
+    margin: 0 0 1rem;
+    padding-left: 1.25rem;
+}
+
+.legal__list li {
+    margin: 0.35rem 0;
+    color: var(--color-text-muted);
+}
+
+.cookie-banner__text a {
+    color: var(--color-accent);
+    text-decoration: underline;
+}
+
 /* ========== CATÁLOGO PÚBLICO DE PROJETOS ========== */
 .catalog {
     padding-top: 6.5rem;

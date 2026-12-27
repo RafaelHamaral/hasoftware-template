@@ -285,6 +285,35 @@ require BASE_PATH . '/app/views/partials/config-flash.php';
     </div>
 </section>
 
+<section class="faq section section--alt" id="faq">
+    <div class="container">
+        <h2 class="section__title section__title--center">Perguntas frequentes</h2>
+        <p class="section__subtitle">Respostas objetivas sobre o trabalho. Sem cases inventados.</p>
+        <div class="faq__list">
+            <details class="faq__item">
+                <summary>Como começa um projeto?</summary>
+                <p>Pelo diagnóstico: entendemos o processo atual e o que precisa ser resolvido. Depois vêm planejamento, desenvolvimento, validação e implantação.</p>
+            </details>
+            <details class="faq__item">
+                <summary>Vocês vendem um sistema pronto?</summary>
+                <p>Não. Sites, lojas, sistemas, automações e painéis são alinhados ao fluxo da empresa, não a um pacote genérico.</p>
+            </details>
+            <details class="faq__item">
+                <summary>Como peço orçamento?</summary>
+                <p>Use o formulário de contato com empresa, WhatsApp e o serviço desejado. O orçamento previsto é opcional. Também dá para falar pelo WhatsApp, se o número estiver cadastrado.</p>
+            </details>
+            <details class="faq__item">
+                <summary>O painel em Projetos é de um cliente?</summary>
+                <p>Não. É uma demonstração com dados fictícios, para mostrar o tipo de indicador que um painel pode exibir.</p>
+            </details>
+            <details class="faq__item">
+                <summary>Como os dados do site são tratados?</summary>
+                <p>O formulário fica na área restrita para atendimento. Cookies são só os essenciais. Veja a <a href="<?= BASE_URL ?>privacidade">política de privacidade</a>.</p>
+            </details>
+        </div>
+    </div>
+</section>
+
 <section class="contact section" id="contato">
     <div class="container contact__container">
         <div class="contact__info">
@@ -348,11 +377,18 @@ require BASE_PATH . '/app/views/partials/config-flash.php';
                 ><?= htmlspecialchars($contactMessage ?? '', ENT_QUOTES, 'UTF-8') ?></textarea>
                 <button type="submit" class="btn btn--primary contact__form-btn">Enviar mensagem</button>
             </form>
+            <?php if (!empty($siteSocialLinks) && is_array($siteSocialLinks)): ?>
             <div class="contact__social">
-                <a href="#" class="contact__social-link" aria-label="Instagram">Instagram</a>
-                <a href="#" class="contact__social-link" aria-label="LinkedIn">LinkedIn</a>
-                <a href="#" class="contact__social-link" aria-label="Facebook">Facebook</a>
+                <?php foreach ($siteSocialLinks as $social): ?>
+                    <a
+                        class="contact__social-link"
+                        href="<?= htmlspecialchars((string) ($social['url'] ?? ''), ENT_QUOTES, 'UTF-8') ?>"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    ><?= htmlspecialchars((string) ($social['label'] ?? ''), ENT_QUOTES, 'UTF-8') ?></a>
+                <?php endforeach; ?>
             </div>
+            <?php endif; ?>
         </div>
     </div>
 </section>

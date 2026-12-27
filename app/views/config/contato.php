@@ -54,6 +54,14 @@
         value="<?= htmlspecialchars($data['contato']['whatsapp'] ?? '', ENT_QUOTES, 'UTF-8') ?>"
     >
 
+    <p class="config-hint">Redes sociais (opcional). Só aparecem no site se o campo tiver um endereço https://. Deixe em branco para ocultar.</p>
+    <label>Instagram</label>
+    <input class="config-input" type="url" name="instagram" placeholder="https://" value="<?= htmlspecialchars((string) ($data['contato']['instagram'] ?? ''), ENT_QUOTES, 'UTF-8') ?>">
+    <label>LinkedIn</label>
+    <input class="config-input" type="url" name="linkedin" placeholder="https://" value="<?= htmlspecialchars((string) ($data['contato']['linkedin'] ?? ''), ENT_QUOTES, 'UTF-8') ?>">
+    <label>Facebook</label>
+    <input class="config-input" type="url" name="facebook" placeholder="https://" value="<?= htmlspecialchars((string) ($data['contato']['facebook'] ?? ''), ENT_QUOTES, 'UTF-8') ?>">
+
     <button class="config-button" type="submit">
         <?= !empty($data['contato']['id']) ? 'Atualizar' : 'Salvar' ?>
     </button>

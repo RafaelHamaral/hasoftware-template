@@ -196,12 +196,17 @@ class ConfigController
         $this->requireContatoEditor();
         $this->requirePostCsrf('config/contato');
 
+        require_once BASE_PATH . '/app/helpers/site_social.php';
+
         $payload = [
             'titulo'    => trim((string) ($_POST['titulo'] ?? '')),
             'descricao' => trim((string) ($_POST['descricao'] ?? '')),
             'email'     => trim((string) ($_POST['email'] ?? '')),
             'telefone'  => trim((string) ($_POST['tel1'] ?? '')),
             'whatsapp'  => trim((string) ($_POST['tel2'] ?? '')),
+            'instagram' => trim((string) ($_POST['instagram'] ?? '')),
+            'linkedin'  => trim((string) ($_POST['linkedin'] ?? '')),
+            'facebook'  => trim((string) ($_POST['facebook'] ?? '')),
         ];
 
         if ($payload['titulo'] === '' || $payload['descricao'] === '' || $payload['email'] === '') {
@@ -214,6 +219,20 @@ class ConfigController
             $_SESSION['config_flash_error'] = 'Informe um e-mail válido.';
             header('Location: ' . BASE_URL . 'config/contato');
             exit;
+        }
+
+        foreach (['instagram' => 'Instagram', 'linkedin' => 'LinkedIn', 'facebook' => 'Facebook'] as $field => $label) {
+            $raw = $payload[$field];
+            if ($raw === '') {
+                continue;
+            }
+            $clean = site_social_sanitize_url($raw);
+            if ($clean === '') {
+                $_SESSION['config_flash_error'] = 'O ' . $label . ' deve ser um endereço https:// ou ficar em branco.';
+                header('Location: ' . BASE_URL . 'config/contato');
+                exit;
+            }
+            $payload[$field] = $clean;
         }
 
         $model = new ConfigModel();
