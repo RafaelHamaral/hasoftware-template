@@ -49,19 +49,39 @@ require BASE_PATH . '/app/views/partials/config-flash.php';
 
 <section class="about section" id="sobre">
     <div class="container about__container">
-        <!-- <div class="about__image-wrapper">
-            <div class="about__image" role="img" aria-label="Foto da empresa ou profissional"></div>
-        </div> -->
         <div class="about__text">
             <h2 class="section__title"><?= htmlspecialchars($data['sobre']['titulo'] ?? '', ENT_QUOTES, 'UTF-8') ?></h2>
-            <p class="about__lead"><?= htmlspecialchars($data['sobre']['subtitulo'] ?? '', ENT_QUOTES, 'UTF-8') ?></p>
+            <?php if (trim((string) ($data['sobre']['subtitulo'] ?? '')) !== ''): ?>
+                <p class="about__lead"><?= htmlspecialchars($data['sobre']['subtitulo'], ENT_QUOTES, 'UTF-8') ?></p>
+            <?php endif; ?>
             <div class="about__body"><?= html_sanitize_fragment((string) ($data['sobre']['descricao'] ?? '')) ?></div>
-            <ul class="about__highlights">
-                <!-- <li><strong><?= htmlspecialchars($experienceLabel ?? '', ENT_QUOTES, 'UTF-8') ?></strong> de experiência</li> -->
-                <!-- <li><strong>Clientes satisfeitos</strong> em todo o Brasil</li> -->
-                <li><strong>Atendimento humanizado</strong> e dedicado</li>
-            </ul>
         </div>
+        <aside class="about__aside" aria-label="Experiência, especialidades e diferenciais">
+            <div class="about__fact">
+                <p class="about__fact-label">Experiência</p>
+                <p class="about__fact-value"><?= htmlspecialchars($experienceLabel ?? '', ENT_QUOTES, 'UTF-8') ?></p>
+                <p class="about__fact-hint">Consultoria e desenvolvimento de software desde 2024.</p>
+            </div>
+            <div class="about__fact">
+                <p class="about__fact-label">Especialidades</p>
+                <ul class="about__list">
+                    <li>Sites institucionais</li>
+                    <li>E-commerce</li>
+                    <li>Sistemas personalizados</li>
+                    <li>Automação de rotinas</li>
+                    <li>Dashboards</li>
+                    <li>Suporte após a entrega</li>
+                </ul>
+            </div>
+            <div class="about__fact">
+                <p class="about__fact-label">Diferenciais</p>
+                <ul class="about__list">
+                    <li>Atendimento direto com quem desenvolve</li>
+                    <li>Solução alinhada ao processo da empresa</li>
+                    <li>Texto e conteúdo editáveis no painel</li>
+                </ul>
+            </div>
+        </aside>
     </div>
 </section>
 

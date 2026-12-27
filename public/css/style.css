@@ -627,26 +627,21 @@ ul {
     position: relative;
     z-index: 1;
     display: grid;
-    gap: 2.5rem;
-    align-items: center;
+    gap: 2rem;
+    align-items: start;
 }
 
-@media (min-width: 768px) {
-    .about__text {
-        max-width: 68%;
-        position: relative;
-        z-index: 1;
-    }
-}
-
-@media (min-width: 768px) {
+@media (min-width: 900px) {
     .about__container {
-        gap: 3rem;
+        grid-template-columns: minmax(0, 1.15fr) minmax(16rem, 0.85fr);
+        gap: 2.5rem;
     }
+}
 
-    .about__container:has(.about__image-wrapper) {
-        grid-template-columns: 1fr 1.2fr;
-    }
+.about__text {
+    position: relative;
+    z-index: 1;
+    min-width: 0;
 }
 
 .about__image-wrapper {
@@ -662,13 +657,13 @@ ul {
 }
 
 .about__lead {
-    font-size: 1.15rem;
+    font-size: 1.05rem;
     color: var(--color-text-muted);
-    margin-bottom: 1rem;
+    margin-bottom: 0.85rem;
 }
 
 .about__body {
-    margin-bottom: 1.5rem;
+    margin-bottom: 0;
     color: var(--color-text-muted);
 }
 
@@ -722,20 +717,62 @@ ul {
     color: var(--color-text-muted);
 }
 
-.about__highlights {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1rem 2rem;
+.about__aside {
+    display: grid;
+    gap: 1rem;
+    min-width: 0;
 }
 
-.about__highlights li {
-    font-size: 0.95rem;
+.about__fact {
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: 1rem 1.1rem;
+}
+
+.about__fact-label {
+    margin: 0 0 0.35rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+}
+
+.about__fact-value {
+    margin: 0 0 0.35rem;
+    font-family: var(--font-heading);
+    font-size: 1.35rem;
+    font-weight: 600;
+}
+
+.about__fact-hint {
+    margin: 0;
+    font-size: 0.88rem;
     color: var(--color-text-muted);
 }
 
-.about__highlights strong {
-    color: var(--color-accent);
-    font-weight: 600;
+.about__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.about__list li {
+    position: relative;
+    padding: 0.28rem 0 0.28rem 0.9rem;
+    font-size: 0.92rem;
+    color: var(--color-text-muted);
+}
+
+.about__list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.7em;
+    width: 0.4rem;
+    height: 2px;
+    background: var(--color-accent);
 }
 
 /* ========== SEÇÃO SERVIÇOS (CARDS) ========== */

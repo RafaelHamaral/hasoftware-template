@@ -14,7 +14,9 @@ class HomeController
 
         $companyStartYear = 2024;
         $experienceYears = company_experience_years($companyStartYear);
-        $experienceLabel = 'Mais de ' . $experienceYears . ' anos';
+        $experienceLabel = $experienceYears < 1
+            ? 'Desde ' . $companyStartYear
+            : $experienceYears . ($experienceYears === 1 ? ' ano' : ' anos') . ' de atuação';
 
         $title = 'H.A Consultoria & Desenvolvimento | Soluções Profissionais';
 
